@@ -1,0 +1,14 @@
+---
+import type { CtaProps } from '../../types';
+import { isAmazonLink } from '../../utils/isAmazon';
+
+export type Props = CtaProps;
+
+const { href, title, class: className } = Astro.props;
+
+const linkAttr = isAmazonLink(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a href={href} title={title} class:list={['tk:cta', className]} {...linkAttr}>
+  <slot />
+</a>

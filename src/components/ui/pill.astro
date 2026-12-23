@@ -1,0 +1,11 @@
+---
+import type { PillProps } from '../../types';
+
+export type Props = PillProps;
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={['tk:pill', className]}>
+  <slot />
+</span>

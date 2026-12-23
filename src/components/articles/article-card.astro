@@ -1,0 +1,46 @@
+---
+import type { ArticleCardProps } from '../../types';
+import Cta from '../ui/cta.astro';
+import Pill from '../ui/pill.astro';
+
+export type Props = ArticleCardProps;
+
+const { title, description, image, link, buttonLabel, pill } = Astro.props;
+const hasMeta = Astro.slots.has('meta');
+---
+
+<article class="tk:article-card">
+  <header class="tk:article-card__header">
+    <a href={link} title={title} class="tk:article-card__image-link">
+      {pill && <Pill class="tk:article-card__pill">{pill}</Pill>}
+      <slot name="image">
+        <img
+          class="tk:article-card__image"
+          src={image.src}
+          alt={image.alt}
+          title={image.title || title}
+          loading="lazy"
+        />
+      </slot>
+    </a>
+  </header>
+
+  <div class="tk:article-card__title">
+    <a href={link} title={title}>
+      {title}
+    </a>
+  </div>
+  <p class="tk:article-card__description">{description}</p>
+
+  {(hasMeta || buttonLabel) && (
+    <footer class="tk:article-card__footer">
+      {hasMeta && <slot name="meta" />}
+
+      {buttonLabel && (
+        <Cta href={link} title={title} class="tk:article-card__button">
+          {buttonLabel}
+        </Cta>
+      )}
+    </footer>
+  )}
+</article>

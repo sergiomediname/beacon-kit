@@ -1,0 +1,56 @@
+---
+import type { BreadcrumbProps } from '../../types';
+
+export type Props = BreadcrumbProps;
+
+const { items, ariaLabel = 'Migas de pan' } = Astro.props;
+
+const lastIndex = items.length - 1;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    ...(item.link?.href ? { item: item.link.href } : {}),
+  })),
+};
+---
+
+{items.length > 0 && (
+  <nav class="tk:breadcrumb" aria-label={ariaLabel}>
+    <ol class="tk:breadcrumb__list">
+      {items.map((item, index) => {
+        const isCurrent = index === lastIndex;
+        const { label, link } = item;
+
+        return (
+          <li class="tk:breadcrumb__item">
+            {index > 0 && (
+              <span class="tk:breadcrumb__separator" aria-hidden="true">
+                /
+              </span>
+            )}
+
+            {isCurrent || !link ? (
+              <span
+                class:list={['tk:breadcrumb__text', isCurrent && 'tk:breadcrumb__text--current']}
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                {label}
+              </span>
+            ) : (
+              <a href={link.href} title={link.title} class="tk:breadcrumb__link">
+                {label}
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </nav>
+)}

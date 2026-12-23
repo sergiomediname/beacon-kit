@@ -1,0 +1,30 @@
+---
+import Menu from './menu.astro';
+---
+
+<Menu
+  items={[
+    {
+      label: 'Inicio',
+      link: { href: '/', title: 'Ir al inicio' },
+    },
+    {
+      label: 'Productos',
+      link: { href: '/productos', title: 'Ver productos' },
+      children: [
+        {
+          label: 'Auriculares',
+          link: { href: '/productos/auriculares', title: 'Auriculares' },
+        },
+        {
+          label: 'Teclados',
+          link: { href: '/productos/teclados', title: 'Teclados' },
+        },
+      ],
+    },
+    {
+      label: 'Blog',
+      link: { href: '/blog', title: 'Blog' },
+    },
+  ]}
+/>

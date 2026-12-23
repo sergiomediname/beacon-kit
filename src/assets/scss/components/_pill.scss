@@ -1,0 +1,9 @@
+:has(> .tk\:pill) {
+  position: relative;
+}
+.tk\:pill {
+  display: inline-flex;
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+}

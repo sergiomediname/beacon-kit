@@ -1,0 +1,51 @@
+.tk\:menu,
+.tk\:menu__children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk\:menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.tk\:menu__item {
+  margin: 0;
+  padding: 0;
+}
+
+.tk\:menu__link {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+@media (max-width: 767px) {
+  .tk\:menu__link:not(.tk\:menu__link--active) + .tk\:menu__children {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .tk\:menu {
+    flex-direction: row;
+  }
+
+  .tk\:menu__item {
+    position: relative;
+  }
+
+  .tk\:menu__children {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 12rem;
+  }
+
+  .tk\:menu__item:not(:hover):not(:focus-within) .tk\:menu__children {
+    opacity: 0;
+    visibility: hidden;
+    display: none;
+  }
+}

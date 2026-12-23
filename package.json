@@ -1,0 +1,65 @@
+{
+  "name": "@sergiomediname/beacon-kit",
+  "version": "1.0.0",
+  "description": "Kit Astro para webs de contenido monetizadas con Amazon Afiliados o AdSense",
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "sass:watch": "sass src/assets/scss/main.scss src/assets/css/main.css --watch",
+    "sass:build": "sass src/assets/scss/main.scss src/assets/css/main.min.css --style compressed",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "exports": {
+    "./articles/*": "./src/components/articles/*.astro",
+    "./common/*": "./src/components/common/*.astro",
+    "./layouts/*": "./src/layouts/*.astro",
+    "./navigation/*": "./src/components/navigation/*.astro",
+    "./products/*": "./src/components/products/*.astro",
+    "./ui/*": "./src/components/ui/*.astro",
+    "./utils/*": "./src/utils/*.ts",
+    "./types": "./src/types/index.ts",
+    "./types/*": "./src/types/*.ts",
+    "./styles/main.css": "./src/assets/css/main.css"
+  },
+  "keywords": [
+    "astro",
+    "beacon-kit",
+    "seo",
+    "affiliate",
+    "adsense",
+    "components"
+  ],
+  "author": "Sergio Medina (https://github.com/sergiomediname)",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sergiomediname/beacon-kit.git"
+  },
+  "homepage": "https://github.com/sergiomediname/beacon-kit",
+  "peerDependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "astro": "^7.4.14",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "sass": "^1.108.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

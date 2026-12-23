@@ -1,0 +1,49 @@
+---
+import type { ProductCardProps } from '../../types';
+import { isAmazonLink } from '../../utils/isAmazon';
+import Cta from '../ui/cta.astro';
+import Pill from '../ui/pill.astro';
+
+export type Props = ProductCardProps;
+
+const {
+  title,
+  image = { src: '', alt: '', title: '' },
+  description,
+  link = { href: '', title: '' },
+  pill,
+  buttonLabel = '',
+} = Astro.props;
+
+const titleImage = image.title || title;
+
+const linkAttr = isAmazonLink(link.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<article class="tk:product-card">
+  <header class="tk:product-card__header">
+    <a class="tk:product-card__image-link" href={link.href} title={link.title} {...linkAttr}>
+      {pill && <Pill class="tk:product-card__pill">{pill}</Pill>}
+      <slot name="image">
+        <img
+          class="tk:product-card__image"
+          src={image.src}
+          alt={image.alt}
+          title={titleImage}
+          loading="lazy"
+        />
+      </slot>
+    </a>
+  </header>
+
+  <div class="tk:product-card__title">{title}</div>
+  <p class="tk:product-card__description">{description}</p>
+
+  {buttonLabel && (
+    <footer class="tk:product-card__footer">
+      <Cta href={link.href} title={link.title || title} class="tk:product-card__button">
+        {buttonLabel}
+      </Cta>
+    </footer>
+  )}
+</article>

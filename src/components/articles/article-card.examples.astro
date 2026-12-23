@@ -1,0 +1,49 @@
+---
+import ArticleCard from './article-card.astro';
+---
+
+{/* Con pill, meta en slot y CTA */}
+<ArticleCard
+  title="Guía de auriculares 2026"
+  description="Cómo elegir cancelación de ruido sin gastar de más."
+  image={{
+    src: '/images/guia-auriculares.jpg',
+    alt: 'Persona usando auriculares',
+    title: 'Guía de auriculares 2026',
+  }}
+  link="/blog/guia-auriculares-2026"
+  pill="Guías"
+  buttonLabel="Leer más"
+>
+  <p slot="meta">
+    Publicado el
+    <time datetime="2026-12-21">21 dic 2026</time>
+  </p>
+</ArticleCard>
+
+{/* Sin CTA; solo meta */}
+<ArticleCard
+  title="Novedades de la semana"
+  description="Resumen rápido de lanzamientos."
+  image={{ src: '/images/novedades.jpg', alt: 'Collage de productos' }}
+  link="/blog/novedades"
+  pill="News"
+>
+  <p slot="meta">Autor: Juan Pérez</p>
+</ArticleCard>
+
+{/* Imagen vía slot */}
+<ArticleCard
+  title="Cómo medir una estancia"
+  description="Pasos básicos antes de comprar mobiliario."
+  image={{ src: '/images/placeholder.jpg', alt: 'Estancia vacía' }}
+  link="/blog/medir-estancia"
+>
+  <img
+    slot="image"
+    class="tk:article-card__image"
+    src="https://cdn.example.com/estancia.jpg"
+    alt="Estancia vacía"
+    loading="lazy"
+  />
+</ArticleCard>

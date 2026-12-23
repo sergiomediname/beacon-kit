@@ -1,0 +1,12 @@
+.tk\:grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  &__item {
+    margin: 0;
+    padding: 0;
+  }
+}

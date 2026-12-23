@@ -1,0 +1,181 @@
+:root {
+  --tk-font-bold: 500;
+  --tk-font-regular: 400;
+  --tk-headline-1--font-size: 2rem; /* 32px */
+  --tk-headline-1--font-weight: var(--tk-font-bold, 500);
+  --tk-headline-1--line-height: 1.25;
+  --tk-headline-2--font-size: 1.75rem; /* 28px */
+  --tk-headline-2--font-weight: var(--tk-font-bold, 500);
+  --tk-headline-2--line-height: 1.25;
+  --tk-headline-3--font-size: 1.5rem; /* 24px */
+  --tk-headline-3--font-weight: var(--tk-font-bold, 500);
+  --tk-headline-3--line-height: 1.25;
+  --tk-headline-4--font-size: 1.375rem; /* 22px */
+  --tk-headline-4--font-weight: var(--tk-font-bold, 500);
+  --tk-headline-4--line-height: 1.25;
+  --tk-headline-5--font-size: 1rem; /* 16px */
+  --tk-headline-5--font-weight: var(--tk-font-bold, 500);
+  --tk-headline-5--line-height: 1.5;
+  --tk-body-large--font-size: 1rem; /* 16px */
+  --tk-body-large--font-weight: var(--tk-font-regular, 400);
+  --tk-body-large--line-height: 1.5;
+  --tk-body-medium--font-size: 0.875rem; /* 14px */
+  --tk-body-medium--font-weight: var(--tk-font-regular, 400);
+  --tk-body-medium--line-height: 1.25;
+  --tk-body-small--font-size: 0.75rem; /* 12px */
+  --tk-body-small--font-weight: var(--tk-font-regular, 400);
+  --tk-body-small--line-height: 1.25;
+}
+
+:not(.tk\:no-typo *):where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+:not(.tk\:no-typo *):where(p:not(:last-child)) {
+  margin-bottom: 1rem;
+}
+
+body {
+  font-size: var(--tk-body-large--font-size);
+  font-weight: var(--tk-body-large--font-weight);
+  line-height: var(--tk-body-large--line-height);
+}
+
+h1 {
+  font-size: var(--tk-headline-1--font-size);
+  font-weight: var(--tk-headline-1--font-weight);
+  line-height: var(--tk-headline-1--line-height);
+}
+
+h2 {
+  font-size: var(--tk-headline-2--font-size);
+  font-weight: var(--tk-headline-2--font-weight);
+  line-height: var(--tk-headline-2--line-height);
+}
+
+h3 {
+  font-size: var(--tk-headline-3--font-size);
+  font-weight: var(--tk-headline-3--font-weight);
+  line-height: var(--tk-headline-3--line-height);
+}
+
+h4 {
+  font-size: var(--tk-headline-4--font-size);
+  font-weight: var(--tk-headline-4--font-weight);
+  line-height: var(--tk-headline-4--line-height);
+}
+
+h5 {
+  font-size: var(--tk-headline-5--font-size);
+  font-weight: var(--tk-headline-5--font-weight);
+  line-height: var(--tk-headline-5--line-height);
+}
+
+.tk\:breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tk\:breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+.tk\:breadcrumb__separator {
+  display: inline-flex;
+  margin-inline: 0.5em;
+}
+.tk\:breadcrumb__link {
+  text-decoration: none;
+}
+
+.tk\:grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tk\:grid__item {
+  margin: 0;
+  padding: 0;
+}
+
+.tk\:menu,
+.tk\:menu__children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk\:menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.tk\:menu__item {
+  margin: 0;
+  padding: 0;
+}
+
+.tk\:menu__link {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+@media (max-width: 767px) {
+  .tk\:menu__link:not(.tk\:menu__link--active) + .tk\:menu__children {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .tk\:menu {
+    flex-direction: row;
+  }
+  .tk\:menu__item {
+    position: relative;
+  }
+  .tk\:menu__children {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 12rem;
+  }
+  .tk\:menu__item:not(:hover):not(:focus-within) .tk\:menu__children {
+    opacity: 0;
+    visibility: hidden;
+    display: none;
+  }
+}
+:has(> .tk\:pill) {
+  position: relative;
+}
+
+.tk\:pill {
+  display: inline-flex;
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.tk\:product-card__image {
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.tk\:product-card__header {
+  position: relative;
+}
+.tk\:product-card__title {
+  font-weight: var(--tk-font-bold);
+}
+
+/*# sourceMappingURL=main.css.map */

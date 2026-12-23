@@ -1,0 +1,26 @@
+.tk\:breadcrumb {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__separator {
+    display: inline-flex;
+    margin-inline: 0.5em;
+  }
+
+  &__link {
+    text-decoration: none;
+  }
+}

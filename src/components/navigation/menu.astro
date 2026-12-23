@@ -1,0 +1,107 @@
+---
+import type { MenuProps } from '../../types';
+
+export type Props = MenuProps;
+
+const { items } = Astro.props;
+---
+
+<nav class="tk:nav" data-tk-menu>
+  <ul class="tk:menu">
+    {items.map((item, index) => {
+      const { label, link, children = [] } = item;
+      const hasChildren = children.length > 0;
+      const submenuId = hasChildren ? `tk-menu-submenu-${index}` : undefined;
+
+      return (
+        <li class="tk:menu__item">
+          <a
+            href={link.href}
+            title={link.title}
+            class="tk:menu__link"
+            data-tk-menu-trigger={hasChildren ? '' : undefined}
+            aria-haspopup={hasChildren ? 'true' : undefined}
+            aria-expanded={hasChildren ? 'false' : undefined}
+            aria-controls={submenuId}
+          >
+            {label}
+          </a>
+
+          {hasChildren && (
+            <ul class="tk:menu__children" id={submenuId}>
+              {children.map((child) => {
+                const { label: childLabel, link: childLink } = child;
+
+                return (
+                  <li class="tk:menu__item">
+                    <a href={childLink.href} title={childLink.title} class="tk:menu__link">
+                      {childLabel}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</nav>
+
+<script>
+  const DESKTOP_MQ = '(min-width: 768px)';
+  const ACTIVE_CLASS = 'tk:menu__link--active';
+  const desktopMql = window.matchMedia(DESKTOP_MQ);
+
+  const setExpanded = (trigger: HTMLElement, open: boolean) => {
+    trigger.classList.toggle(ACTIVE_CLASS, open);
+    trigger.setAttribute('aria-expanded', String(open));
+  };
+
+  const closeTriggers = (triggers: NodeListOf<HTMLElement>) => {
+    triggers.forEach((trigger) => setExpanded(trigger, false));
+  };
+
+  const initMenus = () => {
+    document.querySelectorAll<HTMLElement>('[data-tk-menu]').forEach((nav) => {
+      if (nav.dataset.tkMenuReady === '1') return;
+      nav.dataset.tkMenuReady = '1';
+
+      const triggers = nav.querySelectorAll<HTMLElement>('[data-tk-menu-trigger]');
+
+      triggers.forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+          // Solo toggle en móvil; en desktop el hover/focus-within abre el submenu.
+          if (desktopMql.matches) return;
+
+          event.preventDefault();
+
+          const willOpen = !trigger.classList.contains(ACTIVE_CLASS);
+          closeTriggers(triggers);
+          setExpanded(trigger, willOpen);
+        });
+      });
+
+      const onDesktopChange = (event: MediaQueryListEvent) => {
+        if (event.matches) closeTriggers(triggers);
+      };
+
+      desktopMql.addEventListener('change', onDesktopChange);
+
+      document.addEventListener('click', (event) => {
+        if (desktopMql.matches) return;
+        const target = event.target;
+        if (!(target instanceof Node) || nav.contains(target)) return;
+        closeTriggers(triggers);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || desktopMql.matches) return;
+        closeTriggers(triggers);
+      });
+    });
+  };
+
+  initMenus();
+  document.addEventListener('astro:page-load', initMenus);
+</script>
