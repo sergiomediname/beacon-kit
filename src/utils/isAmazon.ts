@@ -4,6 +4,11 @@
 // Cubre amzn.to y amazon.<tld> (con o sin www), paths con guiones/% y query
 const AMAZON_PATTERN = /^https?:\/\/(?:www\.)?(?:amazon\.[a-z.]{2,6}\/.+|amzn\.to\/[A-Za-z0-9]+)/i;
 
+const AMAZON_LINK_ATTRS = {
+  target: '_blank',
+  rel: 'noopener noreferrer nofollow sponsored',
+} as const;
+
 /**
  * Comprueba si un enlace es de Amazon.
  * @param link - El enlace a comprobar.
@@ -11,4 +16,10 @@ const AMAZON_PATTERN = /^https?:\/\/(?:www\.)?(?:amazon\.[a-z.]{2,6}\/.+|amzn\.t
  */
 const isAmazonLink = (link: string) => AMAZON_PATTERN.test(link);
 
-export { isAmazonLink };
+/**
+ * Devuelve los atributos de un enlace Amazon, o un objeto vacío si no lo es.
+ * @param link - El enlace a comprobar.
+ */
+const getAmazonLinkAttrs = (link: string) => (isAmazonLink(link) ? AMAZON_LINK_ATTRS : {});
+
+export { isAmazonLink, getAmazonLinkAttrs };

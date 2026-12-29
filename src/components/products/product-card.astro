@@ -1,6 +1,6 @@
 ---
 import type { ProductCardProps } from '../../types';
-import { isAmazonLink } from '../../utils/isAmazon';
+import { getAmazonLinkAttrs } from '../../utils/isAmazon';
 import Cta from '../ui/cta.astro';
 import Pill from '../ui/pill.astro';
 
@@ -17,12 +17,12 @@ const {
 
 const titleImage = image.title || title;
 
-const linkAttr = isAmazonLink(link.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const amazonLinkAttrs = getAmazonLinkAttrs(link.href);
 ---
 
 <article class="tk:product-card">
   <header class="tk:product-card__header">
-    <a class="tk:product-card__image-link" href={link.href} title={link.title} {...linkAttr}>
+    <a class="tk:product-card__image-link" href={link.href} title={link.title} {...amazonLinkAttrs}>
       {pill && <Pill class="tk:product-card__pill">{pill}</Pill>}
       <slot name="image">
         <img
