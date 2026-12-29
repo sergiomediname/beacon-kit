@@ -1,11 +1,13 @@
 ---
 name: toolkit-components
-description: Consulta y reutiliza componentes de @sergiomediname/beacon-kit antes de crear UI nueva en proyectos Astro SEO/content.
+description: Consulta y reutiliza el esqueleto de @sergiomediname/beacon-kit (componentes y herramientas para afiliados Astro) antes de crear UI nueva. El kit no trae diseño.
 ---
 
 # Toolkit components
 
 Aplica cuando el trabajo implique páginas, secciones, cards, menús, layouts o UI en un proyecto que use `@sergiomediname/beacon-kit`.
+
+El paquete es un **kit limpio / esqueleto**: markup, clases `tk:`, SEO y utilidades de afiliado. El diseño visual lo escribe el consumidor.
 
 ## Flujo obligatorio
 

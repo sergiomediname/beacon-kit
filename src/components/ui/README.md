@@ -6,7 +6,7 @@ Componentes atómicos reutilizados por cards y secciones.
 
 ### Para qué sirve
 
-Enlace con aspecto de botón. Detecta Amazon y aplica `target="_blank"` + `rel` de afiliado. Acepta `attrs` extra (tracking) y los combina con los de Amazon.
+Enlace CTA (esqueleto, sin estilo de botón). Detecta Amazon y aplica `target="_blank"` + `rel` de afiliado. Acepta `attrs` extra (tracking) y los combina con los de Amazon. El aspecto lo define el CSS del consumidor sobre `tk:cta`.
 
 ### Variantes
 
@@ -60,7 +60,7 @@ import Cta from '@sergiomediname/beacon-kit/ui/cta';
 
 ### Para qué sirve
 
-Etiqueta/badge visual (categoría, oferta, estado).
+Etiqueta/badge (categoría, oferta, estado). El kit solo aporta el markup y la clase `tk:pill`; el aspecto lo pone el consumidor.
 
 ### Variantes
 

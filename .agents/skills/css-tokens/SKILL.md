@@ -1,11 +1,11 @@
 ---
 name: css-tokens
-description: Tokens CSS `--tk-*` de @sergiomediname/beacon-kit — defaults redefinibles por el consumidor. Usar al tematizar, cambiar tipografía o escribir estilos del kit.
+description: Tokens CSS `--tk-*` del esqueleto @sergiomediname/beacon-kit — defaults de tipografía redefinibles. El kit no trae diseño; el consumidor tematiza.
 ---
 
 # Tokens CSS `--tk-*`
 
-Aplica al cambiar aspecto visual del kit (tipografía, pesos) o al escribir SCSS/CSS que consuma esos valores.
+Aplica al cambiar tipografía del esqueleto o al escribir CSS del consumidor sobre clases `tk:*`. El kit no incluye tema visual.
 
 ## Regla
 

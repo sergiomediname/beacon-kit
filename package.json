@@ -1,7 +1,7 @@
 {
   "name": "@sergiomediname/beacon-kit",
   "version": "1.0.0",
-  "description": "Kit Astro para webs de contenido monetizadas con Amazon Afiliados o AdSense",
+  "description": "Kit de componentes y herramientas para proyectos de afiliados con Astro. Esqueleto limpio: markup, SEO y utilidades; el diseño lo pone el consumidor.",
   "files": [
     "src",
     "README.md"
@@ -37,7 +37,8 @@
     "seo",
     "affiliate",
     "adsense",
-    "components"
+    "components",
+    "skeleton"
   ],
   "author": "Sergio Medina (https://github.com/sergiomediname)",
   "license": "ISC",

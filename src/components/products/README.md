@@ -57,6 +57,7 @@ Ver `product-card.examples.astro`.
 
 - Prefijo BEM: `tk:product-card`, `tk:product-card__*`.
 - Un producto por card; no meter grids dentro.
+- El kit solo aporta el esqueleto; el aspecto de la card lo define el CSS del consumidor.
 
 ## SEO
 

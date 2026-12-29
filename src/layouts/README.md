@@ -43,8 +43,8 @@ Ver `default-layout.examples.astro`.
 ## Reglas de diseño
 
 - No añadir markup de sección aquí; solo chrome de documento.
-- Los estilos globales se cargan vía `main.css` del toolkit.
-- Tokens visuales: variables CSS `--tk-*` redefinibles en el consumidor (ver README del paquete, Estilos).
+- `main.css` carga el esqueleto del toolkit (estructura y tipografía base), no el diseño del sitio.
+- Tokens `--tk-*` redefinibles en el consumidor (ver README del paquete, Estilos).
 
 ## SEO
 

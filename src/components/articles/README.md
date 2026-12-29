@@ -84,6 +84,7 @@ Ver `article-card.examples.astro`.
 - Prefijo BEM: `tk:article-card`.
 - Título e imagen apuntan al mismo `link`.
 - El contenido de `meta` lo define el consumidor; la card solo reserva el hueco del footer.
+- El kit solo aporta el esqueleto; el aspecto de la card lo define el CSS del consumidor.
 
 ## SEO / a11y
 
