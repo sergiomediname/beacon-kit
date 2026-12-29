@@ -17,13 +17,15 @@ Layout HTML base con meta SEO, Open Graph, Twitter, canonical, robots y JSON-LD 
 
 Tipo: `DefaultLayoutProps` (`@sergiomediname/beacon-kit/types`).
 
-| Prop          | Tipo                                           | Requerido | Notas                  |
-| ------------- | ---------------------------------------------- | --------- | ---------------------- |
-| `site`        | `{ name, description, url }`                   | sí        | Datos del sitio        |
-| `title`       | `string`                                       | sí        | `<title>` de la página |
-| `meta`        | `{ title, description, image, date, lastmod }` | sí        | Meta / OG / Twitter    |
-| `is404`       | `boolean`                                      | no        | Default `false`        |
-| `contentType` | `ContentType`                                  | no        | Default `'page'`       |
+| Prop          | Tipo                                           | Requerido | Notas                                      |
+| ------------- | ---------------------------------------------- | --------- | ------------------------------------------ |
+| `site`        | `{ name, description, url }`                   | sí        | Datos del sitio                            |
+| `title`       | `string`                                       | sí        | `<title>` de la página                     |
+| `meta`        | `{ title, description, image, date, lastmod }` | sí        | Description, OG y Twitter (`meta.title`)   |
+| `is404`       | `boolean`                                      | no        | Default `false`                            |
+| `contentType` | `ContentType`                                  | no        | Default `'page'`                           |
+
+`<title>` usa la prop `title`. Open Graph y Twitter usan `meta.title`. Pueden ser distintos.
 
 ### Slots
 
@@ -46,9 +48,12 @@ Ver `default-layout.examples.astro`.
 
 ## SEO
 
-- Canonical = URL actual de Astro.
-- `is404` emite `noindex, follow` y omite Open Graph, Twitter y schema.
-- `contentType: 'article'` emite schema `Article`; `'page'` y `'product'` emiten `WebPage`.
+- Documento en español: `html lang="es"` y `og:locale` `es_ES`.
+- Canonical = URL actual de Astro. Se emite también en 404.
+- Robots: `index, follow` por defecto; con `is404`, `noindex, follow`.
+- En 404 se mantienen `<title>`, meta description, robots y canonical. Se omiten Open Graph, Twitter, `article:*` y JSON-LD.
+- En páginas indexables, `article:published_time` y `article:modified_time` salen siempre, también con `contentType` `'page'` o `'product'`.
+- `contentType: 'article'` emite schema `Article`; `'page'` y `'product'` emiten `WebPage`. JSON-LD incluye además `WebSite`.
 - `meta.image` debe ser URL absoluta para OG/Twitter.
 - Fechas en formato coherente (ISO preferible en proyectos).
 - `og:type` es siempre `website`.

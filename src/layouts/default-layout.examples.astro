@@ -26,6 +26,22 @@ const site = {
   <footer slot="footer">{/* Footer */}</footer>
 </DefaultLayout>
 
+{/* Producto: schema WebPage (igual que page) */}
+<DefaultLayout
+  site={site}
+  title="Teclado | Mi Sitio"
+  meta={{
+    title: 'Teclado mecánico | Mi Sitio',
+    description: 'Meta description del producto',
+    image: 'https://example.com/og-teclado.jpg',
+    date: '2026-06-01T10:00:00+01:00',
+    lastmod: '2026-06-15T12:00:00+01:00',
+  }}
+  contentType="product"
+>
+  <h1>Teclado</h1>
+</DefaultLayout>
+
 {/* Artículo: schema Article */}
 <DefaultLayout
   site={site}
@@ -45,7 +61,7 @@ const site = {
   <h1>Guía</h1>
 </DefaultLayout>
 
-{/* 404: noindex y sin OG / JSON-LD */}
+{/* 404: noindex, follow; sin OG, Twitter, article:* ni JSON-LD */}
 <DefaultLayout
   site={site}
   title="Página no encontrada"
