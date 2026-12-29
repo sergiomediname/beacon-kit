@@ -8,9 +8,9 @@ Requisito: un proyecto Astro `^7.4.14` con Node `>=22.23.4`.
 
 ## Qué incluye
 
-- Layout con meta SEO, Open Graph, Twitter y JSON-LD.
+- Layout con meta SEO, Open Graph, Twitter, JSON-LD e iconos del sitio (`site.icons`).
 - Cards de producto y artículo, CTA, pill, grid, menú y breadcrumb.
-- Utilidades: schema, detección de enlaces Amazon y tipos públicos.
+- Utilidades: schema, iconos del sitio, detección de enlaces Amazon y tipos públicos.
 - CSS de **estructura mínima** (`main.css`): clases `tk:`, tipografía base con tokens `--tk-*`, y comportamiento de layout (grid, menú, pill sobre la imagen).
 
 ## Qué no incluye
@@ -71,16 +71,16 @@ Después, el proyecto añade su propio CSS. Antes de crear un componente nuevo, 
 
 ## Inventario
 
-| Área       | Componente       | Import                                                         |
-| ---------- | ---------------- | -------------------------------------------------------------- |
-| Layout     | DefaultLayout    | `@sergiomediname/beacon-kit/layouts/default-layout`            |
-| Products   | ProductCard      | `@sergiomediname/beacon-kit/products/product-card`             |
-| Articles   | ArticleCard      | `@sergiomediname/beacon-kit/articles/article-card`             |
-| Navigation | Menu, Breadcrumb | `@sergiomediname/beacon-kit/navigation/menu`, `.../breadcrumb` |
-| UI         | Cta, Pill        | `@sergiomediname/beacon-kit/ui/cta`, `.../pill`                |
-| Common     | Grid, GridItem   | `@sergiomediname/beacon-kit/common/grid`, `.../grid-item`      |
-| Utils      | schema, isAmazon | `@sergiomediname/beacon-kit/utils/schema`, `.../isAmazon`      |
-| Types      | —                | `@sergiomediname/beacon-kit/types`                             |
+| Área       | Componente              | Import                                                                 |
+| ---------- | ----------------------- | ---------------------------------------------------------------------- |
+| Layout     | DefaultLayout           | `@sergiomediname/beacon-kit/layouts/default-layout`                    |
+| Products   | ProductCard             | `@sergiomediname/beacon-kit/products/product-card`                     |
+| Articles   | ArticleCard             | `@sergiomediname/beacon-kit/articles/article-card`                     |
+| Navigation | Menu, Breadcrumb        | `@sergiomediname/beacon-kit/navigation/menu`, `.../breadcrumb`         |
+| UI         | Cta, Pill               | `@sergiomediname/beacon-kit/ui/cta`, `.../pill`                        |
+| Common     | Grid, GridItem          | `@sergiomediname/beacon-kit/common/grid`, `.../grid-item`              |
+| Utils      | schema, icons, isAmazon | `@sergiomediname/beacon-kit/utils/schema`, `.../icons`, `.../isAmazon` |
+| Types      | —                       | `@sergiomediname/beacon-kit/types`                                     |
 
 Cada carpeta de componente tiene un `README.md` con: propósito, props, variantes, ejemplo, diseño, SEO y restricciones.
 

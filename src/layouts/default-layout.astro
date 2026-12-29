@@ -1,6 +1,7 @@
 ---
 import '../assets/css/main.css';
 import type { DefaultLayoutProps } from '../types';
+import getIconLinks from '../utils/icons';
 import getSchema from '../utils/schema';
 
 export type Props = DefaultLayoutProps;
@@ -10,6 +11,7 @@ const { site, title, meta, is404 = false, contentType = 'page' } = Astro.props;
 const siteUrl = site.url ?? 'No site url';
 const siteName = site.name ?? 'No site name';
 const siteDescription = site.description ?? 'No site description';
+const iconLinks = getIconLinks(site.icons);
 
 const pageUrl = Astro.url.toString();
 const pageTitle = title ?? 'No title';
@@ -46,6 +48,10 @@ const schema = getSchema({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+
+    {iconLinks.map((icon) => (
+      <link rel={icon.rel} href={icon.href} sizes={icon.sizes} type={icon.type} />
+    ))}
 
     {!is404 && (
       <>

@@ -2,7 +2,7 @@
 
 ## Para qué sirve
 
-Layout HTML base con meta SEO, Open Graph, Twitter, canonical, robots y JSON-LD (`getSchema`). Envuelve el contenido de página.
+Layout HTML base con meta SEO, Open Graph, Twitter, canonical, robots, iconos del sitio y JSON-LD (`getSchema`). Envuelve el contenido de página.
 
 ## Variantes
 
@@ -19,11 +19,31 @@ Tipo: `DefaultLayoutProps` (`@sergiomediname/beacon-kit/types`).
 
 | Prop          | Tipo                                           | Requerido | Notas                                                                                            |
 | ------------- | ---------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------ |
-| `site`        | `{ name, description, url }`                   | sí        | Datos del sitio                                                                                  |
+| `site`        | `{ name, description, url, icons? }`           | sí        | Datos del sitio. `icons` emite `<link rel="icon">` / `apple-touch-icon`                          |
 | `title`       | `string`                                       | sí        | `<title>` de la página                                                                           |
 | `meta`        | `{ title, description, image, date, lastmod }` | sí        | Description, OG, Twitter (`meta.title`); `date`/`lastmod` alimentan `article:*` y schema Article |
 | `is404`       | `boolean`                                      | no        | Default `false`                                                                                  |
 | `contentType` | `ContentType`                                  | no        | Default `'page'`                                                                                 |
+
+### Iconos (`site.icons`)
+
+Lista de objetos `{ size?, href, type?, rel? }`. Cada ítem genera un `<link>` en el `<head>` (también en 404).
+
+| Campo  | Tipo                           | Notas                                                                   |
+| ------ | ------------------------------ | ----------------------------------------------------------------------- |
+| `href` | `string`                       | URL del archivo (requerido)                                             |
+| `size` | `string`                       | Valor de `sizes`: `16x16`, `32x32`, `180x180` o `any` (SVG). Opcional   |
+| `type` | `string`                       | MIME. Si falta, se infiere de la extensión del `href`                   |
+| `rel`  | `'icon' \| 'apple-touch-icon'` | Default `'icon'`. Usa `apple-touch-icon` para el icono de inicio en iOS |
+
+```js
+icons: [
+  { size: 'any', href: '/favicon.svg' },
+  { size: '32x32', href: '/favicon-32x32.png' },
+  { size: '16x16', href: '/favicon-16x16.png' },
+  { size: '180x180', href: '/apple-touch-icon.png', rel: 'apple-touch-icon' },
+];
+```
 
 `<title>` usa la prop `title`. Open Graph y Twitter usan `meta.title`. Pueden ser distintos.
 
@@ -57,6 +77,7 @@ Ver `default-layout.examples.astro`.
 - `meta.image` debe ser URL absoluta para OG/Twitter.
 - Fechas en formato coherente (ISO preferible en proyectos).
 - `og:type` es siempre `website`.
+- Favicons: `site.icons` se normaliza con `getIconLinks` y el layout emite `<link>` (`rel="icon"` por defecto). `sizes` usa `size`. El MIME sale de `type` o de la extensión del `href`. Se emiten también en 404.
 
 ## Restricciones
 
