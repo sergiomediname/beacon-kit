@@ -22,7 +22,7 @@ const pageMetaData = {
   lastmod: meta.lastmod ?? meta.date ?? '00:00:00 00/00/0000',
 };
 
-const robots = is404 ? 'noindex, nofollow' : 'index, follow';
+const robots = is404 ? 'noindex, follow' : 'index, follow';
 
 const schema = getSchema({
   siteUrl: siteUrl,
