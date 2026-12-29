@@ -46,10 +46,10 @@ const schema = getSchema({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="canonical" href={pageUrl} />
 
     {!is404 && (
       <>
+        <link rel="canonical" href={pageUrl} />
         <meta property="og:title" content={pageMetaData.title} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content={pageMetaData.image} />
