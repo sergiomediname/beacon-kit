@@ -14,7 +14,7 @@ const site = {
 };
 ---
 
-{/* Uso típico de página: sin metas article:* */}
+{/* Uso típico de página: og:type website; sin metas article:* */}
 <DefaultLayout
   site={site}
   title="Inicio | Mi Sitio"
@@ -32,7 +32,7 @@ const site = {
   <footer slot="footer">{/* Footer */}</footer>
 </DefaultLayout>
 
-{/* Producto: schema WebPage (igual que page); sin metas article:* */}
+{/* Producto: og:type website; schema WebPage (igual que page); sin metas article:* */}
 <DefaultLayout
   site={site}
   title="Teclado | Mi Sitio"
@@ -48,7 +48,7 @@ const site = {
   <h1>Teclado</h1>
 </DefaultLayout>
 
-{/* Artículo: schema Article + article:published_time y article:modified_time */}
+{/* Artículo: og:type article; schema Article + article:published_time y article:modified_time */}
 <DefaultLayout
   site={site}
   title="Guía | Mi Sitio"

@@ -1,6 +1,6 @@
 ---
 import '../assets/css/main.css';
-import type { DefaultLayoutProps } from '../types';
+import type { DefaultLayoutProps, OgType } from '../types';
 import getIconLinks from '../utils/icons';
 import getSchema from '../utils/schema';
 
@@ -25,6 +25,7 @@ const pageMetaData = {
 };
 
 const robots = is404 ? 'noindex, follow' : 'index, follow';
+const ogType: OgType = contentType === 'article' ? 'article' : 'website';
 
 const schema = getSchema({
   siteUrl: siteUrl,
@@ -57,13 +58,13 @@ const schema = getSchema({
       <>
         <link rel="canonical" href={pageUrl} />
         <meta property="og:title" content={pageMetaData.title} />
-        <meta property="og:type" content="website" />
+        <meta property="og:type" content={ogType} />
         <meta property="og:image" content={pageMetaData.image} />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:description" content={pageMetaData.description} />
         <meta property="og:site_name" content={siteName} />
         <meta property="og:locale" content="es_ES" />
-        {contentType === 'article' && (
+        {ogType === 'article' && (
           <>
             <meta property="article:published_time" content={pageMetaData.date} />
             <meta property="article:modified_time" content={pageMetaData.lastmod} />

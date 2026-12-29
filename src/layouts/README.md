@@ -6,24 +6,24 @@ Layout HTML base con meta SEO, Open Graph, Twitter, canonical, robots, iconos de
 
 ## Variantes
 
-| Prop / modo              | Comportamiento                                                                          |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| `contentType: 'article'` | JSON-LD `WebSite` + `Article`; metas `article:published_time` y `article:modified_time` |
-| `contentType: 'page'`    | JSON-LD `WebSite` + `WebPage` (default); sin metas `article:*`                          |
-| `contentType: 'product'` | JSON-LD `WebSite` + `WebPage`; sin metas `article:*`                                    |
-| `is404: true`            | `noindex, follow`; sin Open Graph, Twitter, fechas `article:*` ni JSON-LD               |
+| Prop / modo              | Comportamiento                                                                                                 |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `contentType: 'article'` | `og:type` = `article`; JSON-LD `WebSite` + `Article`; metas `article:published_time` y `article:modified_time` |
+| `contentType: 'page'`    | `og:type` = `website` (default); JSON-LD `WebSite` + `WebPage`; sin metas `article:*`                          |
+| `contentType: 'product'` | `og:type` = `website`; JSON-LD `WebSite` + `WebPage`; sin metas `article:*`                                    |
+| `is404: true`            | `noindex, follow`; sin Open Graph, Twitter, fechas `article:*` ni JSON-LD                                      |
 
 ## Props
 
 Tipo: `DefaultLayoutProps` (`@sergiomediname/beacon-kit/types`).
 
-| Prop          | Tipo                                           | Requerido | Notas                                                                                            |
-| ------------- | ---------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------ |
-| `site`        | `{ name, description, url, icons? }`           | sí        | Datos del sitio. `icons` emite `<link rel="icon">` / `apple-touch-icon`                          |
-| `title`       | `string`                                       | sí        | `<title>` de la página                                                                           |
-| `meta`        | `{ title, description, image, date, lastmod }` | sí        | Description, OG, Twitter (`meta.title`); `date`/`lastmod` alimentan `article:*` y schema Article |
-| `is404`       | `boolean`                                      | no        | Default `false`                                                                                  |
-| `contentType` | `ContentType`                                  | no        | Default `'page'`                                                                                 |
+| Prop          | Tipo                                           | Requerido | Notas                                                                                             |
+| ------------- | ---------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------- |
+| `site`        | `{ name, description, url, icons? }`           | sí        | Datos del sitio. `icons` emite `<link rel="icon">` / `apple-touch-icon`                           |
+| `title`       | `string`                                       | sí        | `<title>` de la página                                                                            |
+| `meta`        | `{ title, description, image, date, lastmod }` | sí        | Description, OG, Twitter (`meta.title`); `date`/`lastmod` alimentan `article:*` y schema Article  |
+| `is404`       | `boolean`                                      | no        | Default `false`                                                                                   |
+| `contentType` | `ContentType`                                  | no        | Default `'page'`. Define schema y `og:type` (`article` → `article`; `page`/`product` → `website`) |
 
 ### Iconos (`site.icons`)
 
@@ -72,11 +72,11 @@ Ver `default-layout.examples.astro`.
 - Canonical = URL actual de Astro. Se emite también en 404.
 - Robots: `index, follow` por defecto; con `is404`, `noindex, follow`.
 - En 404 se mantienen `<title>`, meta description, robots y canonical. Se omiten Open Graph, Twitter, `article:*` y JSON-LD.
-- `article:published_time` (`meta.date`) y `article:modified_time` (`meta.lastmod`) solo con `contentType: 'article'` y sin `is404`.
+- `og:type` sale de `contentType`: `'article'` → `article`; `'page'` y `'product'` → `website`. Tipo público: `OgType` (`'website' \| 'article'`).
+- `article:published_time` (`meta.date`) y `article:modified_time` (`meta.lastmod`) solo cuando `og:type` es `article` y la página no es 404.
 - `contentType: 'article'` emite schema `Article`; `'page'` y `'product'` emiten `WebPage`. JSON-LD incluye además `WebSite`.
 - `meta.image` debe ser URL absoluta para OG/Twitter.
 - Fechas en formato coherente (ISO preferible en proyectos).
-- `og:type` es siempre `website`.
 - Favicons: `site.icons` se normaliza con `getIconLinks` y el layout emite `<link>` (`rel="icon"` por defecto). `sizes` usa `size`. El MIME sale de `type` o de la extensión del `href`. Se emiten también en 404.
 
 ## Restricciones

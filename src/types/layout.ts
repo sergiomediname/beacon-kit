@@ -66,6 +66,9 @@ export interface DefaultLayoutProps {
   meta: PageMeta;
   /** Indica si la página es una página 404. */
   is404?: boolean;
-  /** Tipo de contenido de la página. */
+  /**
+   * Tipo de contenido de la página.
+   * Define el schema JSON-LD y `og:type`: `'article'` → `article`; `'page'` y `'product'` → `website`.
+   */
   contentType?: ContentType;
 }
