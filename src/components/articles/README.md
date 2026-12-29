@@ -6,12 +6,12 @@ Card de artículo/editorial con imagen, pill opcional, título enlazado, descrip
 
 ## Variantes
 
-| Variante      | Cómo                |
-| ------------- | ------------------- |
-| Sin CTA       | Omite `buttonLabel` |
-| Con pill      | Prop `pill`         |
-| Imagen custom | Slot `image`        |
-| Con metadatos | Slot `meta`         |
+| Variante                       | Cómo                |
+| ------------------------------ | ------------------- |
+| Sin CTA                        | Omite `buttonLabel` |
+| Con pill                       | Prop `pill`         |
+| Imagen custom (CDN / paquetes) | Slot `image`        |
+| Con metadatos                  | Slot `meta`         |
 
 ## Props
 
@@ -28,10 +28,30 @@ Tipo: `ArticleCardProps` (`@sergiomediname/beacon-kit/types`).
 
 ### Slots
 
-| Slot    | Uso                                                                   |
-| ------- | --------------------------------------------------------------------- |
-| `image` | Sustituye el `<img>` por defecto                                      |
-| `meta`  | Contenido libre del footer (fecha, autor, categoría…). Lo maquetas tú |
+| Slot    | Uso                                                                                                      |
+| ------- | -------------------------------------------------------------------------------------------------------- |
+| `image` | Sustituye el `<img>` por defecto. Úsalo con Cloudinary, Unpic, Astro `<Image />`, `<picture>` u otro CDN |
+| `meta`  | Contenido libre del footer (fecha, autor, categoría…). Lo maquetas tú                                    |
+
+El slot `image` existe para no acoplar la card a un proveedor. Si el proyecto usa Cloudinary (`CldImage`), Unpic, `astro:assets` u otro componente de imagen, pásalo con `slot="image"` y conserva la clase `tk:article-card__image` para el layout. La prop `image` sigue siendo obligatoria (puedes pasar datos dummy): el slot sustituye el markup y el tipo de la card se mantiene.
+
+```astro
+<ArticleCard
+  title="Guía"
+  description="Resumen"
+  image={{ src: '/img.jpg', alt: 'Portada' }}
+  link="/blog/guia"
+>
+  <CldImage
+    slot="image"
+    class="tk:article-card__image"
+    src="portada-guia"
+    alt="Portada"
+    width={800}
+    height={450}
+  />
+</ArticleCard>
+```
 
 El footer aparece si hay slot `meta`, `buttonLabel`, o ambos. No hace falta un prop extra: la card detecta el slot con `Astro.slots.has('meta')`.
 

@@ -6,12 +6,12 @@ Card de producto (afiliación / catálogo) con imagen, pastilla opcional, descri
 
 ## Variantes
 
-| Variante            | Cómo                    |
-| ------------------- | ----------------------- |
-| Imagen por defecto  | Props `image` → `<img>` |
-| Imagen custom (CDN) | Slot `image`            |
-| Con oferta          | Prop `pill`             |
-| Sin CTA             | Omite `buttonLabel`     |
+| Variante                       | Cómo                    |
+| ------------------------------ | ----------------------- |
+| Imagen por defecto             | Props `image` → `<img>` |
+| Imagen custom (CDN / paquetes) | Slot `image`            |
+| Con oferta                     | Prop `pill`             |
+| Sin CTA                        | Omite `buttonLabel`     |
 
 ## Props
 
@@ -28,9 +28,26 @@ Tipo: `ProductCardProps` (`@sergiomediname/beacon-kit/types`).
 
 ### Slots
 
-| Slot    | Uso                                            |
-| ------- | ---------------------------------------------- |
-| `image` | Sustituye el `<img>` (Cloudinary, Unpic, etc.) |
+| Slot    | Uso                                                                                                      |
+| ------- | -------------------------------------------------------------------------------------------------------- |
+| `image` | Sustituye el `<img>` por defecto. Úsalo con Cloudinary, Unpic, Astro `<Image />`, `<picture>` u otro CDN |
+
+El slot `image` existe para no acoplar la card a un proveedor. Si el proyecto usa Cloudinary (`CldImage`), Unpic, `astro:assets` u otro componente de imagen, pásalo con `slot="image"` y conserva la clase `tk:product-card__image` para el layout.
+
+```astro
+<ProductCard title="Teclado" description="Switches táctiles." link={{ href: '/p/teclado' }}>
+  <CldImage
+    slot="image"
+    class="tk:product-card__image"
+    src="teclado"
+    alt="Teclado mecánico"
+    width={800}
+    height={600}
+  />
+</ProductCard>
+```
+
+Cuando uses el slot, `image` en props puede omitirse: la card no pinta su `<img>` por defecto.
 
 ## Ejemplo
 
