@@ -8,7 +8,7 @@ Requisito: un proyecto Astro `^7.4.14` con Node `>=22.23.4`.
 
 ## Qué incluye
 
-- Layout con meta SEO, Open Graph (`og:type` `website` o `article` según `contentType`), Twitter, JSON-LD e iconos del sitio (`site.icons`).
+- Layout con meta SEO, Open Graph (`og:type` `website` o `article` según `contentType`), Twitter (`twitter:card`), JSON-LD e iconos del sitio (`site.icons`).
 - Cards de producto y artículo, CTA, pill, grid, menú y breadcrumb.
 - Utilidades: schema, iconos del sitio, detección de enlaces Amazon y tipos públicos.
 - CSS de **estructura mínima** (`main.css`): clases `tk:`, tipografía base con tokens `--tk-*`, y comportamiento de layout (grid, menú, pill sobre la imagen).
@@ -86,7 +86,7 @@ Cada carpeta de componente tiene un `README.md` con: propósito, props, variante
 
 ## Tipos
 
-Los contratos públicos viven en `src/types/`. Los componentes Astro hacen `export type Props = …`. `ContentType` y `OgType` describen el tipo de página y el `og:type` que emite el layout.
+Los contratos públicos viven en `src/types/`. Los componentes Astro hacen `export type Props = …`. `ContentType`, `OgType` y `TwitterCard` describen el tipo de página, el `og:type` y el `twitter:card` que emite el layout.
 
 ## Estilos
 

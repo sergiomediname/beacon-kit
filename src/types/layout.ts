@@ -1,4 +1,4 @@
-import type { ContentType } from './content';
+import type { ContentType, TwitterCard } from './content';
 
 /** Relación HTML del icono. */
 export type SiteIconRel = 'icon' | 'apple-touch-icon';
@@ -54,6 +54,11 @@ export interface PageMeta {
   date: string;
   /** Fecha de modificación de la meta de la página. */
   lastmod: string;
+  /**
+   * Tipo de Twitter Card.
+   * Default `summary_large_image`. Usa `summary` para miniatura cuadrada.
+   */
+  twitterCard?: TwitterCard;
 }
 
 /** Props del layout por defecto. */

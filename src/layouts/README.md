@@ -17,13 +17,13 @@ Layout HTML base con meta SEO, Open Graph, Twitter, canonical, robots, iconos de
 
 Tipo: `DefaultLayoutProps` (`@sergiomediname/beacon-kit/types`).
 
-| Prop          | Tipo                                           | Requerido | Notas                                                                                             |
-| ------------- | ---------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------- |
-| `site`        | `{ name, description, url, icons? }`           | sí        | Datos del sitio. `icons` emite `<link rel="icon">` / `apple-touch-icon`                           |
-| `title`       | `string`                                       | sí        | `<title>` de la página                                                                            |
-| `meta`        | `{ title, description, image, date, lastmod }` | sí        | Description, OG, Twitter (`meta.title`); `date`/`lastmod` alimentan `article:*` y schema Article  |
-| `is404`       | `boolean`                                      | no        | Default `false`                                                                                   |
-| `contentType` | `ContentType`                                  | no        | Default `'page'`. Define schema y `og:type` (`article` → `article`; `page`/`product` → `website`) |
+| Prop          | Tipo                                                         | Requerido | Notas                                                                                                                                         |
+| ------------- | ------------------------------------------------------------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site`        | `{ name, description, url, icons? }`                         | sí        | Datos del sitio. `icons` emite `<link rel="icon">` / `apple-touch-icon`                                                                       |
+| `title`       | `string`                                                     | sí        | `<title>` de la página                                                                                                                        |
+| `meta`        | `{ title, description, image, date, lastmod, twitterCard? }` | sí        | Description, OG, Twitter (`meta.title`); `twitterCard` default `summary_large_image`; `date`/`lastmod` alimentan `article:*` y schema Article |
+| `is404`       | `boolean`                                                    | no        | Default `false`                                                                                                                               |
+| `contentType` | `ContentType`                                                | no        | Default `'page'`. Define schema y `og:type` (`article` → `article`; `page`/`product` → `website`)                                             |
 
 ### Iconos (`site.icons`)
 
@@ -75,6 +75,7 @@ Ver `default-layout.examples.astro`.
 - `og:type` sale de `contentType`: `'article'` → `article`; `'page'` y `'product'` → `website`. Tipo público: `OgType` (`'website' \| 'article'`).
 - `article:published_time` (`meta.date`) y `article:modified_time` (`meta.lastmod`) solo cuando `og:type` es `article` y la página no es 404.
 - `contentType: 'article'` emite schema `Article`; `'page'` y `'product'` emiten `WebPage`. JSON-LD incluye además `WebSite`.
+- Twitter: emite `twitter:card`, `twitter:title`, `twitter:description` y `twitter:image`. `twitter:card` usa `meta.twitterCard` o `summary_large_image` si falta. Tipo público: `TwitterCard` (`'summary' \| 'summary_large_image'`).
 - `meta.image` debe ser URL absoluta para OG/Twitter.
 - Fechas en formato coherente (ISO preferible en proyectos).
 - Favicons: `site.icons` se normaliza con `getIconLinks` y el layout emite `<link>` (`rel="icon"` por defecto). `sizes` usa `size`. El MIME sale de `type` o de la extensión del `href`. Se emiten también en 404.

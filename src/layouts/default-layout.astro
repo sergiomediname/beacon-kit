@@ -1,6 +1,6 @@
 ---
 import '../assets/css/main.css';
-import type { DefaultLayoutProps, OgType } from '../types';
+import type { DefaultLayoutProps, OgType, TwitterCard } from '../types';
 import getIconLinks from '../utils/icons';
 import getSchema from '../utils/schema';
 
@@ -26,6 +26,7 @@ const pageMetaData = {
 
 const robots = is404 ? 'noindex, follow' : 'index, follow';
 const ogType: OgType = contentType === 'article' ? 'article' : 'website';
+const twitterCard: TwitterCard = meta.twitterCard ?? 'summary_large_image';
 
 const schema = getSchema({
   siteUrl: siteUrl,
@@ -70,9 +71,10 @@ const schema = getSchema({
             <meta property="article:modified_time" content={pageMetaData.lastmod} />
           </>
         )}
-        <meta name="twitter:image" content={pageMetaData.image} />
+        <meta name="twitter:card" content={twitterCard} />
         <meta name="twitter:title" content={pageMetaData.title} />
         <meta name="twitter:description" content={pageMetaData.description} />
+        <meta name="twitter:image" content={pageMetaData.image} />
         <script type="application/ld+json" set:html={JSON.stringify(schema)} />
       </>
     )}
