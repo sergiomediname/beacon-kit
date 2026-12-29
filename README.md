@@ -77,9 +77,53 @@ Los contratos públicos viven en `src/types/`. Los componentes Astro hacen `expo
 
 Prefijo de clases: `tk:`. Convención BEM plana (ver skill `bem-conventions`).
 
+Los tokens visuales son **variables CSS** `--tk-*` definidas en `:root` (`src/assets/scss/utils/_variables.scss`). Los valores del kit son defaults: el proyecto consumidor puede sustituirlos por los que quiera, sin editar el paquete.
+
+Redefine en tu CSS, **después** de cargar `main.css`:
+
+```css
+:root {
+  --tk-font-bold: 700;
+  --tk-headline-1--font-size: 2.5rem;
+  --tk-body-large--font-size: 1.125rem;
+}
+```
+
+| Token | Default |
+| ----- | ------- |
+| `--tk-font-bold` | `500` |
+| `--tk-font-regular` | `400` |
+| `--tk-headline-1--font-size` | `2rem` |
+| `--tk-headline-1--font-weight` | `var(--tk-font-bold)` |
+| `--tk-headline-1--line-height` | `1.25` |
+| `--tk-headline-2--font-size` | `1.75rem` |
+| `--tk-headline-2--font-weight` | `var(--tk-font-bold)` |
+| `--tk-headline-2--line-height` | `1.25` |
+| `--tk-headline-3--font-size` | `1.5rem` |
+| `--tk-headline-3--font-weight` | `var(--tk-font-bold)` |
+| `--tk-headline-3--line-height` | `1.25` |
+| `--tk-headline-4--font-size` | `1.375rem` |
+| `--tk-headline-4--font-weight` | `var(--tk-font-bold)` |
+| `--tk-headline-4--line-height` | `1.25` |
+| `--tk-headline-5--font-size` | `1rem` |
+| `--tk-headline-5--font-weight` | `var(--tk-font-bold)` |
+| `--tk-headline-5--line-height` | `1.5` |
+| `--tk-body-large--font-size` | `1rem` |
+| `--tk-body-large--font-weight` | `var(--tk-font-regular)` |
+| `--tk-body-large--line-height` | `1.5` |
+| `--tk-body-medium--font-size` | `0.875rem` |
+| `--tk-body-medium--font-weight` | `var(--tk-font-regular)` |
+| `--tk-body-medium--line-height` | `1.25` |
+| `--tk-body-small--font-size` | `0.75rem` |
+| `--tk-body-small--font-weight` | `var(--tk-font-regular)` |
+| `--tk-body-small--line-height` | `1.25` |
+
+En estilos nuevos del kit, usa `var(--tk-*)` cuando exista un token equivalente.
+
 ## Para agentes IA
 
 1. Lee este README y el `README.md` del componente relevante.
 2. Revisa `*.examples.astro` si existe.
 3. Usa los tipos de `@sergiomediname/beacon-kit/types`.
 4. No dupliques cards, CTAs, grids o layouts existentes.
+5. Para cambiar tipografía u otros tokens, **redefine las variables CSS `--tk-*`** en el proyecto consumidor.
