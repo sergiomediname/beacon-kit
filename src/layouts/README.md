@@ -11,7 +11,7 @@ Layout HTML base con meta SEO, Open Graph, Twitter, canonical, robots y JSON-LD 
 | `contentType: 'article'` | JSON-LD `WebSite` + `Article`                                               |
 | `contentType: 'page'`    | JSON-LD `WebSite` + `WebPage` (default)                                     |
 | `contentType: 'product'` | JSON-LD `WebSite` + `WebPage`                                               |
-| `is404: true`            | `noindex, nofollow`; sin Open Graph, Twitter, fechas `article:*` ni JSON-LD |
+| `is404: true`            | `noindex, follow`; sin Open Graph, Twitter, fechas `article:*` ni JSON-LD |
 
 ## Props
 
@@ -47,7 +47,7 @@ Ver `default-layout.examples.astro`.
 ## SEO
 
 - Canonical = URL actual de Astro.
-- `is404` evita indexación, Open Graph, Twitter y schema.
+- `is404` emite `noindex, follow` y omite Open Graph, Twitter y schema.
 - `contentType: 'article'` emite schema `Article`; `'page'` y `'product'` emiten `WebPage`.
 - `meta.image` debe ser URL absoluta para OG/Twitter.
 - Fechas en formato coherente (ISO preferible en proyectos).
