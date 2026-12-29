@@ -56,16 +56,16 @@ Antes de crear un componente nuevo, **reutiliza** lo que ya existe en `src/compo
 
 ## Inventario
 
-| Área       | Componente       | Import                                                              |
-| ---------- | ---------------- | ------------------------------------------------------------------- |
-| Layout     | DefaultLayout    | `@sergiomediname/beacon-kit/layouts/default-layout`                 |
-| Products   | ProductCard      | `@sergiomediname/beacon-kit/products/product-card`                  |
-| Articles   | ArticleCard      | `@sergiomediname/beacon-kit/articles/article-card`                  |
-| Navigation | Menu, Breadcrumb | `@sergiomediname/beacon-kit/navigation/menu`, `.../breadcrumb`      |
-| UI         | Cta, Pill        | `@sergiomediname/beacon-kit/ui/cta`, `.../pill`                     |
-| Common     | Grid, GridItem   | `@sergiomediname/beacon-kit/common/grid`, `.../grid-item`           |
-| Utils      | schema, isAmazon | `@sergiomediname/beacon-kit/utils/schema`, `.../isAmazon`           |
-| Types      | —                | `@sergiomediname/beacon-kit/types`                                  |
+| Área       | Componente       | Import                                                         |
+| ---------- | ---------------- | -------------------------------------------------------------- |
+| Layout     | DefaultLayout    | `@sergiomediname/beacon-kit/layouts/default-layout`            |
+| Products   | ProductCard      | `@sergiomediname/beacon-kit/products/product-card`             |
+| Articles   | ArticleCard      | `@sergiomediname/beacon-kit/articles/article-card`             |
+| Navigation | Menu, Breadcrumb | `@sergiomediname/beacon-kit/navigation/menu`, `.../breadcrumb` |
+| UI         | Cta, Pill        | `@sergiomediname/beacon-kit/ui/cta`, `.../pill`                |
+| Common     | Grid, GridItem   | `@sergiomediname/beacon-kit/common/grid`, `.../grid-item`      |
+| Utils      | schema, isAmazon | `@sergiomediname/beacon-kit/utils/schema`, `.../isAmazon`      |
+| Types      | —                | `@sergiomediname/beacon-kit/types`                             |
 
 Cada carpeta de componente tiene un `README.md` con: propósito, props, variantes, ejemplo, diseño, SEO y restricciones.
 
@@ -89,34 +89,34 @@ Redefine en tu CSS, **después** de cargar `main.css`:
 }
 ```
 
-| Token | Default |
-| ----- | ------- |
-| `--tk-font-bold` | `500` |
-| `--tk-font-regular` | `400` |
-| `--tk-headline-1--font-size` | `2rem` |
-| `--tk-headline-1--font-weight` | `var(--tk-font-bold)` |
-| `--tk-headline-1--line-height` | `1.25` |
-| `--tk-headline-2--font-size` | `1.75rem` |
-| `--tk-headline-2--font-weight` | `var(--tk-font-bold)` |
-| `--tk-headline-2--line-height` | `1.25` |
-| `--tk-headline-3--font-size` | `1.5rem` |
-| `--tk-headline-3--font-weight` | `var(--tk-font-bold)` |
-| `--tk-headline-3--line-height` | `1.25` |
-| `--tk-headline-4--font-size` | `1.375rem` |
-| `--tk-headline-4--font-weight` | `var(--tk-font-bold)` |
-| `--tk-headline-4--line-height` | `1.25` |
-| `--tk-headline-5--font-size` | `1rem` |
-| `--tk-headline-5--font-weight` | `var(--tk-font-bold)` |
-| `--tk-headline-5--line-height` | `1.5` |
-| `--tk-body-large--font-size` | `1rem` |
-| `--tk-body-large--font-weight` | `var(--tk-font-regular)` |
-| `--tk-body-large--line-height` | `1.5` |
-| `--tk-body-medium--font-size` | `0.875rem` |
+| Token                           | Default                  |
+| ------------------------------- | ------------------------ |
+| `--tk-font-bold`                | `500`                    |
+| `--tk-font-regular`             | `400`                    |
+| `--tk-headline-1--font-size`    | `2rem`                   |
+| `--tk-headline-1--font-weight`  | `var(--tk-font-bold)`    |
+| `--tk-headline-1--line-height`  | `1.25`                   |
+| `--tk-headline-2--font-size`    | `1.75rem`                |
+| `--tk-headline-2--font-weight`  | `var(--tk-font-bold)`    |
+| `--tk-headline-2--line-height`  | `1.25`                   |
+| `--tk-headline-3--font-size`    | `1.5rem`                 |
+| `--tk-headline-3--font-weight`  | `var(--tk-font-bold)`    |
+| `--tk-headline-3--line-height`  | `1.25`                   |
+| `--tk-headline-4--font-size`    | `1.375rem`               |
+| `--tk-headline-4--font-weight`  | `var(--tk-font-bold)`    |
+| `--tk-headline-4--line-height`  | `1.25`                   |
+| `--tk-headline-5--font-size`    | `1rem`                   |
+| `--tk-headline-5--font-weight`  | `var(--tk-font-bold)`    |
+| `--tk-headline-5--line-height`  | `1.5`                    |
+| `--tk-body-large--font-size`    | `1rem`                   |
+| `--tk-body-large--font-weight`  | `var(--tk-font-regular)` |
+| `--tk-body-large--line-height`  | `1.5`                    |
+| `--tk-body-medium--font-size`   | `0.875rem`               |
 | `--tk-body-medium--font-weight` | `var(--tk-font-regular)` |
-| `--tk-body-medium--line-height` | `1.25` |
-| `--tk-body-small--font-size` | `0.75rem` |
-| `--tk-body-small--font-weight` | `var(--tk-font-regular)` |
-| `--tk-body-small--line-height` | `1.25` |
+| `--tk-body-medium--line-height` | `1.25`                   |
+| `--tk-body-small--font-size`    | `0.75rem`                |
+| `--tk-body-small--font-weight`  | `var(--tk-font-regular)` |
+| `--tk-body-small--line-height`  | `1.25`                   |
 
 En estilos nuevos del kit, usa `var(--tk-*)` cuando exista un token equivalente.
 

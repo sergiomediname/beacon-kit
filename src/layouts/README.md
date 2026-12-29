@@ -6,24 +6,24 @@ Layout HTML base con meta SEO, Open Graph, Twitter, canonical, robots y JSON-LD 
 
 ## Variantes
 
-| Prop / modo              | Comportamiento                                                              |
-| ------------------------ | --------------------------------------------------------------------------- |
-| `contentType: 'article'` | JSON-LD `WebSite` + `Article`                                               |
-| `contentType: 'page'`    | JSON-LD `WebSite` + `WebPage` (default)                                     |
-| `contentType: 'product'` | JSON-LD `WebSite` + `WebPage`                                               |
+| Prop / modo              | Comportamiento                                                            |
+| ------------------------ | ------------------------------------------------------------------------- |
+| `contentType: 'article'` | JSON-LD `WebSite` + `Article`                                             |
+| `contentType: 'page'`    | JSON-LD `WebSite` + `WebPage` (default)                                   |
+| `contentType: 'product'` | JSON-LD `WebSite` + `WebPage`                                             |
 | `is404: true`            | `noindex, follow`; sin Open Graph, Twitter, fechas `article:*` ni JSON-LD |
 
 ## Props
 
 Tipo: `DefaultLayoutProps` (`@sergiomediname/beacon-kit/types`).
 
-| Prop          | Tipo                                           | Requerido | Notas                                      |
-| ------------- | ---------------------------------------------- | --------- | ------------------------------------------ |
-| `site`        | `{ name, description, url }`                   | sí        | Datos del sitio                            |
-| `title`       | `string`                                       | sí        | `<title>` de la página                     |
-| `meta`        | `{ title, description, image, date, lastmod }` | sí        | Description, OG y Twitter (`meta.title`)   |
-| `is404`       | `boolean`                                      | no        | Default `false`                            |
-| `contentType` | `ContentType`                                  | no        | Default `'page'`                           |
+| Prop          | Tipo                                           | Requerido | Notas                                    |
+| ------------- | ---------------------------------------------- | --------- | ---------------------------------------- |
+| `site`        | `{ name, description, url }`                   | sí        | Datos del sitio                          |
+| `title`       | `string`                                       | sí        | `<title>` de la página                   |
+| `meta`        | `{ title, description, image, date, lastmod }` | sí        | Description, OG y Twitter (`meta.title`) |
+| `is404`       | `boolean`                                      | no        | Default `false`                          |
+| `contentType` | `ContentType`                                  | no        | Default `'page'`                         |
 
 `<title>` usa la prop `title`. Open Graph y Twitter usan `meta.title`. Pueden ser distintos.
 
