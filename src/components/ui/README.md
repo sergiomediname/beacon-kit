@@ -6,7 +6,7 @@ Componentes atómicos reutilizados por cards y secciones.
 
 ### Para qué sirve
 
-Enlace con aspecto de botón. Detecta Amazon y aplica `target="_blank"` + `rel="noopener noreferrer"`.
+Enlace con aspecto de botón. Detecta Amazon y aplica `target="_blank"` + `rel` de afiliado. Acepta `attrs` extra (tracking) y los combina con los de Amazon.
 
 ### Variantes
 
@@ -19,11 +19,12 @@ Enlace con aspecto de botón. Detecta Amazon y aplica `target="_blank"` + `rel="
 
 Tipo: `CtaProps` (`@sergiomediname/beacon-kit/types`).
 
-| Prop    | Tipo     | Requerido | Notas                        |
-| ------- | -------- | --------- | ---------------------------- |
-| `href`  | `string` | sí        | Destino                      |
-| `title` | `string` | sí        | Atributo `title`             |
-| `class` | `string` | no        | Clases extra (BEM del padre) |
+| Prop    | Tipo                     | Requerido | Notas                                             |
+| ------- | ------------------------ | --------- | ------------------------------------------------- |
+| `href`  | `string`                 | sí        | Destino                                           |
+| `title` | `string`                 | sí        | Atributo `title`                                  |
+| `class` | `string`                 | no        | Clases extra (BEM del padre)                      |
+| `attrs` | `Record<string, string>` | no        | Tracking / `data-*`. Amazon pisa `target` y `rel` |
 
 Slot default = texto del CTA.
 

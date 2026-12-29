@@ -1,14 +1,14 @@
 ---
 import type { CtaProps } from '../../types';
-import { getAmazonLinkAttrs } from '../../utils/isAmazon';
+import { getLinkAttrs } from '../../utils/isAmazon';
 
 export type Props = CtaProps;
 
-const { href, title, class: className } = Astro.props;
+const { href, title, class: className, attrs = {} } = Astro.props;
 
-const amazonLinkAttrs = getAmazonLinkAttrs(href);
+const linkAttrs = getLinkAttrs(href, attrs);
 ---
 
-<a href={href} title={title} class:list={['tk:cta', className]} {...amazonLinkAttrs}>
+<a href={href} title={title} class:list={['tk:cta', className]} {...linkAttrs}>
   <slot />
 </a>

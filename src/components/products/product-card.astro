@@ -1,6 +1,6 @@
 ---
 import type { ProductCardProps } from '../../types';
-import { getAmazonLinkAttrs } from '../../utils/isAmazon';
+import { getLinkAttrs } from '../../utils/isAmazon';
 import Cta from '../ui/cta.astro';
 import Pill from '../ui/pill.astro';
 
@@ -17,12 +17,17 @@ const {
 
 const titleImage = image.title || title;
 
-const amazonLinkAttrs = getAmazonLinkAttrs(link.href);
+const productLinkAttrs = getLinkAttrs(link.href, link.attrs);
 ---
 
 <article class="tk:product-card">
   <header class="tk:product-card__header">
-    <a class="tk:product-card__image-link" href={link.href} title={link.title} {...amazonLinkAttrs}>
+    <a
+      class="tk:product-card__image-link"
+      href={link.href}
+      title={link.title}
+      {...productLinkAttrs}
+    >
       {pill && <Pill class="tk:product-card__pill">{pill}</Pill>}
       <slot name="image">
         <img
@@ -41,7 +46,12 @@ const amazonLinkAttrs = getAmazonLinkAttrs(link.href);
 
   {buttonLabel && (
     <footer class="tk:product-card__footer">
-      <Cta href={link.href} title={link.title || title} class="tk:product-card__button">
+      <Cta
+        href={link.href}
+        title={link.title || title}
+        class="tk:product-card__button"
+        attrs={link.attrs}
+      >
         {buttonLabel}
       </Cta>
     </footer>

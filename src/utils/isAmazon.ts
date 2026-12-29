@@ -22,4 +22,15 @@ const isAmazonLink = (link: string) => AMAZON_PATTERN.test(link);
  */
 const getAmazonLinkAttrs = (link: string) => (isAmazonLink(link) ? AMAZON_LINK_ATTRS : {});
 
-export { isAmazonLink, getAmazonLinkAttrs };
+/**
+ * Combina atributos de tracking con los de Amazon.
+ * Amazon va al final para conservar `target` y `rel`.
+ * @param link - El enlace de destino.
+ * @param attrs - Atributos extra (tracking, `data-*`, etc.).
+ */
+const getLinkAttrs = (link: string, attrs: Record<string, string> = {}) => ({
+  ...attrs,
+  ...getAmazonLinkAttrs(link),
+});
+
+export { isAmazonLink, getAmazonLinkAttrs, getLinkAttrs };
