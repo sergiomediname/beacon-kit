@@ -28,7 +28,7 @@ export interface ProductCardProps {
   image?: ProductImage;
   /** Descripción corta del producto. */
   description: string;
-  /** Enlace de destino (Amazon, amzn.to u otro enlace). */
+  /** Enlace de destino (Amazon, amzn.to, link.amazon u otro enlace). */
   link: ProductLink;
   /** Texto de la pastilla sobre la imagen (ej. "Oferta"). */
   pill?: string;

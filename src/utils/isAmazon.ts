@@ -1,8 +1,10 @@
 // AMAZON LINKS:
 // https://amzn.to/XXXXXXXX
+// https://link.amazon/XXXXXXXX
 // https://www.amazon.es/XXXXXXXX
-// Cubre amzn.to y amazon.<tld> (con o sin www), paths con guiones/% y query
-const AMAZON_PATTERN = /^https?:\/\/(?:www\.)?(?:amazon\.[a-z.]{2,6}\/.+|amzn\.to\/[A-Za-z0-9]+)/i;
+// Cubre amzn.to, link.amazon y amazon.<tld> (con o sin www), paths con guiones/% y query
+const AMAZON_PATTERN =
+  /^https?:\/\/(?:www\.)?(?:amazon\.[a-z.]{2,6}\/.+|amzn\.to\/[A-Za-z0-9]+|link\.amazon\/[A-Za-z0-9]+)/i;
 
 const AMAZON_LINK_ATTRS = {
   target: '_blank',
