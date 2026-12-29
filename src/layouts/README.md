@@ -6,24 +6,24 @@ Layout HTML base con meta SEO, Open Graph, Twitter, canonical, robots y JSON-LD 
 
 ## Variantes
 
-| Prop / modo              | Comportamiento                                                            |
-| ------------------------ | ------------------------------------------------------------------------- |
-| `contentType: 'article'` | JSON-LD `WebSite` + `Article`                                             |
-| `contentType: 'page'`    | JSON-LD `WebSite` + `WebPage` (default)                                   |
-| `contentType: 'product'` | JSON-LD `WebSite` + `WebPage`                                             |
-| `is404: true`            | `noindex, follow`; sin Open Graph, Twitter, fechas `article:*` ni JSON-LD |
+| Prop / modo              | Comportamiento                                                                          |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| `contentType: 'article'` | JSON-LD `WebSite` + `Article`; metas `article:published_time` y `article:modified_time` |
+| `contentType: 'page'`    | JSON-LD `WebSite` + `WebPage` (default); sin metas `article:*`                          |
+| `contentType: 'product'` | JSON-LD `WebSite` + `WebPage`; sin metas `article:*`                                    |
+| `is404: true`            | `noindex, follow`; sin Open Graph, Twitter, fechas `article:*` ni JSON-LD               |
 
 ## Props
 
 Tipo: `DefaultLayoutProps` (`@sergiomediname/beacon-kit/types`).
 
-| Prop          | Tipo                                           | Requerido | Notas                                    |
-| ------------- | ---------------------------------------------- | --------- | ---------------------------------------- |
-| `site`        | `{ name, description, url }`                   | sí        | Datos del sitio                          |
-| `title`       | `string`                                       | sí        | `<title>` de la página                   |
-| `meta`        | `{ title, description, image, date, lastmod }` | sí        | Description, OG y Twitter (`meta.title`) |
-| `is404`       | `boolean`                                      | no        | Default `false`                          |
-| `contentType` | `ContentType`                                  | no        | Default `'page'`                         |
+| Prop          | Tipo                                           | Requerido | Notas                                                                                            |
+| ------------- | ---------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------ |
+| `site`        | `{ name, description, url }`                   | sí        | Datos del sitio                                                                                  |
+| `title`       | `string`                                       | sí        | `<title>` de la página                                                                           |
+| `meta`        | `{ title, description, image, date, lastmod }` | sí        | Description, OG, Twitter (`meta.title`); `date`/`lastmod` alimentan `article:*` y schema Article |
+| `is404`       | `boolean`                                      | no        | Default `false`                                                                                  |
+| `contentType` | `ContentType`                                  | no        | Default `'page'`                                                                                 |
 
 `<title>` usa la prop `title`. Open Graph y Twitter usan `meta.title`. Pueden ser distintos.
 
@@ -52,7 +52,7 @@ Ver `default-layout.examples.astro`.
 - Canonical = URL actual de Astro. Se emite también en 404.
 - Robots: `index, follow` por defecto; con `is404`, `noindex, follow`.
 - En 404 se mantienen `<title>`, meta description, robots y canonical. Se omiten Open Graph, Twitter, `article:*` y JSON-LD.
-- En páginas indexables, `article:published_time` y `article:modified_time` salen siempre, también con `contentType` `'page'` o `'product'`.
+- `article:published_time` (`meta.date`) y `article:modified_time` (`meta.lastmod`) solo con `contentType: 'article'` y sin `is404`.
 - `contentType: 'article'` emite schema `Article`; `'page'` y `'product'` emiten `WebPage`. JSON-LD incluye además `WebSite`.
 - `meta.image` debe ser URL absoluta para OG/Twitter.
 - Fechas en formato coherente (ISO preferible en proyectos).
