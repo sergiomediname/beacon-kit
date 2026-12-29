@@ -10,9 +10,9 @@ Enlace CTA (esqueleto, sin estilo de botón). Detecta Amazon y aplica `target="_
 
 ### Variantes
 
-| Variante       | Cómo                                          |
-| -------------- | --------------------------------------------- |
-| Enlace interno | `href` cualquiera que no sea Amazon           |
+| Variante       | Cómo                                                         |
+| -------------- | ------------------------------------------------------------ |
+| Enlace interno | `href` cualquiera que no sea Amazon                          |
 | Enlace Amazon  | `href` `amazon.*`, `amzn.to` o `link.amazon` → nueva pestaña |
 
 ### Props
