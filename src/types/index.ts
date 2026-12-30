@@ -3,6 +3,7 @@ export type { BreadcrumbItem, BreadcrumbProps } from './breadcrumb';
 export type { ContentType, OgType, TwitterCard } from './content';
 export type {
   DefaultLayoutProps,
+  MetaDate,
   PageMeta,
   SiteIcon,
   SiteIconLink,
@@ -11,5 +12,11 @@ export type {
 } from './layout';
 export type { MenuItem, MenuLeaf, MenuLink, MenuProps } from './menu';
 export type { ProductCardProps, ProductImage, ProductLink } from './product';
-export type { SchemaAuthor, SchemaAuthorType, SchemaInput } from './schema';
+export type {
+  SchemaAuthor,
+  SchemaAuthorType,
+  SchemaCollectionItem,
+  SchemaInput,
+  SchemaPagination,
+} from './schema';
 export type { CtaProps, LinkAttrs, PillProps } from './ui';

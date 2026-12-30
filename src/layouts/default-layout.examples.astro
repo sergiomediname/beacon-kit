@@ -53,7 +53,7 @@ const site = {
   <h1>Teclado</h1>
 </DefaultLayout>
 
-{/* Artículo: og:type article; schema Article (headline, image, mainEntityOfPage, author Organization); article:published_time y article:modified_time. isHome false porque este archivo puede verse en /. */}
+{/* Artículo: <title> = title; og:title, twitter:title y Article.headline = meta.title. Fechas Date o string → ISO 8601. og:type article; article:published_time y article:modified_time. isHome false porque este archivo puede verse en /. */}
 <DefaultLayout
   site={site}
   title="Guía de teclados"
@@ -61,8 +61,8 @@ const site = {
     title: 'Guía | Mi Sitio',
     description: 'Meta description del artículo',
     image: 'https://example.com/og-guia.jpg',
-    date: '2026-12-21T10:00:00+01:00',
-    lastmod: '2026-12-22T12:00:00+01:00',
+    date: new Date('2026-12-21T10:00:00+01:00'),
+    lastmod: new Date('2026-12-22T12:00:00+01:00'),
   }}
   contentType="article"
   isHome={false}
@@ -72,6 +72,44 @@ const site = {
     <meta name="author" content="Equipo editorial" />
   </Fragment>
   <h1>Guía de teclados</h1>
+</DefaultLayout>
+
+{/* Colección paginada por ruta (/blog/2): og:type website; schema CollectionPage + ItemList (posiciones 11–12, numberOfItems 24). isHome false porque este archivo puede verse en /. */}
+<DefaultLayout
+  site={site}
+  title="Blog"
+  meta={{
+    title: 'Blog | Mi Sitio',
+    description: 'Listado de artículos',
+    image: 'https://example.com/og-blog.jpg',
+    date: '2026-01-15T10:00:00+01:00',
+    lastmod: '2026-12-22T12:00:00+01:00',
+  }}
+  contentType="collection"
+  isHome={false}
+  collectionItems={[
+    { url: 'https://example.com/blog/post-k', name: 'Post K' },
+    { url: 'https://example.com/blog/post-l', name: 'Post L' },
+  ]}
+  pagination={{ currentPage: 2, pageSize: 10, totalItems: 24 }}
+>
+  <h1>Blog</h1>
+</DefaultLayout>
+
+{/* Sin imagen: no se emiten og:image ni twitter:image. El schema WebPage tampoco incluye image. */}
+<DefaultLayout
+  site={site}
+  title="Aviso legal"
+  meta={{
+    title: 'Aviso legal | Mi Sitio',
+    description: 'Texto legal del sitio',
+    date: '2026-01-15T10:00:00+01:00',
+    lastmod: '2026-01-15T10:00:00+01:00',
+  }}
+  contentType="page"
+  isHome={false}
+>
+  <h1>Aviso legal</h1>
 </DefaultLayout>
 
 {/* 404: noindex, follow; sin canonical, OG, Twitter ni JSON-LD (tampoco article:*) */}

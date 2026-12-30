@@ -2,11 +2,22 @@
 import '../assets/css/main.css';
 import type { DefaultLayoutProps, OgType, TwitterCard } from '../types';
 import getIconLinks from '../utils/icons';
+import toIsoDate from '../utils/isoDate';
 import getSchema from '../utils/schema';
 
 export type Props = DefaultLayoutProps;
 
-const { site, title, meta, is404 = false, contentType = 'page', isHome, author } = Astro.props;
+const {
+  site,
+  title,
+  meta,
+  is404 = false,
+  contentType = 'page',
+  isHome,
+  author,
+  collectionItems,
+  pagination,
+} = Astro.props;
 
 const siteUrl = site.url ?? 'No site url';
 const siteName = site.name ?? 'No site name';
@@ -17,12 +28,14 @@ const pageUrl = URL.canParse(siteUrl) ? new URL(Astro.url.pathname, siteUrl).hre
 const pageTitle = title ?? 'No title';
 const home = isHome ?? Astro.url.pathname === '/';
 
+const pageImage = meta.image?.trim() || undefined;
+
 const pageMetaData = {
   title: meta.title ?? 'No meta title',
   description: meta.description ?? 'No meta description',
-  image: meta.image ?? 'No meta image',
-  date: meta.date ?? '00:00:00 00/00/0000',
-  lastmod: meta.lastmod ?? meta.date ?? '00:00:00 00/00/0000',
+  image: pageImage,
+  date: toIsoDate(meta.date),
+  lastmod: toIsoDate(meta.lastmod) ?? toIsoDate(meta.date),
 };
 
 const robots = is404 ? 'noindex, follow' : 'index, follow';
@@ -39,12 +52,14 @@ const schema = getSchema({
   isHome: home,
   type: contentType,
   url: pageUrl,
-  title: pageTitle,
+  title: pageMetaData.title,
   description: pageMetaData.description,
-  image: meta.image,
-  date: pageMetaData.date,
-  lastmod: pageMetaData.lastmod,
+  image: pageImage,
+  date: meta.date,
+  lastmod: meta.lastmod,
   author,
+  collectionItems,
+  pagination,
 });
 ---
 
@@ -67,12 +82,12 @@ const schema = getSchema({
         <link rel="canonical" href={pageUrl} />
         <meta property="og:title" content={pageMetaData.title} />
         <meta property="og:type" content={ogType} />
-        <meta property="og:image" content={pageMetaData.image} />
+        {pageMetaData.image && <meta property="og:image" content={pageMetaData.image} />}
         <meta property="og:url" content={pageUrl} />
         <meta property="og:description" content={pageMetaData.description} />
         <meta property="og:site_name" content={siteName} />
         <meta property="og:locale" content="es_ES" />
-        {ogType === 'article' && (
+        {ogType === 'article' && pageMetaData.date && pageMetaData.lastmod && (
           <>
             <meta property="article:published_time" content={pageMetaData.date} />
             <meta property="article:modified_time" content={pageMetaData.lastmod} />
@@ -81,7 +96,7 @@ const schema = getSchema({
         <meta name="twitter:card" content={twitterCard} />
         <meta name="twitter:title" content={pageMetaData.title} />
         <meta name="twitter:description" content={pageMetaData.description} />
-        <meta name="twitter:image" content={pageMetaData.image} />
+        {pageMetaData.image && <meta name="twitter:image" content={pageMetaData.image} />}
         <script type="application/ld+json" set:html={JSON.stringify(schema)} />
       </>
     )}

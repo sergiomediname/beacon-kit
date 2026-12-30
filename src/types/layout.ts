@@ -1,5 +1,8 @@
 import type { ContentType, TwitterCard } from './content';
-import type { SchemaAuthor } from './schema';
+import type { SchemaAuthor, SchemaCollectionItem, SchemaPagination } from './schema';
+
+/** Fecha de meta o schema: texto parseable o `Date` (p. ej. colecciones de Astro). */
+export type MetaDate = string | Date;
 
 /** Relación HTML del icono. */
 export type SiteIconRel = 'icon' | 'apple-touch-icon';
@@ -54,16 +57,28 @@ export interface SiteInfo {
 
 /** Meta tags de la página. */
 export interface PageMeta {
-  /** Título de la meta de la página. */
+  /**
+   * Título SEO (`meta_title`).
+   * Alimenta Open Graph, Twitter y el JSON-LD (`Article.headline`, `WebPage.name`, `CollectionPage.name`).
+   */
   title: string;
   /** Descripción meta de la página. */
   description: string;
-  /** Imagen de la meta de la página. */
-  image: string;
-  /** Fecha de la meta de la página. */
-  date: string;
-  /** Fecha de modificación de la meta de la página. */
-  lastmod: string;
+  /**
+   * Imagen Open Graph / Twitter / schema.
+   * URL absoluta. Si falta o está vacía, no se emiten `og:image` ni `twitter:image`.
+   */
+  image?: string;
+  /**
+   * Fecha de publicación.
+   * Texto parseable o `Date`. El layout la emite en ISO 8601.
+   */
+  date: MetaDate;
+  /**
+   * Fecha de modificación.
+   * Texto parseable o `Date`. El layout la emite en ISO 8601.
+   */
+  lastmod: MetaDate;
   /**
    * Tipo de Twitter Card.
    * Default `summary_large_image`. Usa `summary` para miniatura cuadrada.
@@ -75,7 +90,7 @@ export interface PageMeta {
 export interface DefaultLayoutProps {
   /** Sitio web. */
   site: SiteInfo;
-  /** Título de la página. */
+  /** Título del documento (`<title>`). El JSON-LD usa `meta.title`. */
   title: string;
   /** Meta tags de la página. */
   meta: PageMeta;
@@ -83,18 +98,29 @@ export interface DefaultLayoutProps {
   is404?: boolean;
   /**
    * Tipo de contenido de la página.
-   * Define el schema JSON-LD y `og:type`: `'article'` → `article`; `'page'` y `'product'` → `website`.
+   * Define el schema JSON-LD y `og:type`: `'article'` → `article`; `'page'`, `'product'` y `'collection'` → `website`.
    */
   contentType?: ContentType;
   /**
    * Home del sitio. Si falta, el layout usa `Astro.url.pathname === '/'`.
-   * En la home el JSON-LD incluye `WebSite`, `Organization` y `WebPage.about`.
+   * En la home el JSON-LD incluye `WebSite` y `Organization`.
+   * `about` solo en `WebPage` y `CollectionPage`; `Article` no lo lleva.
    */
   isHome?: boolean;
   /**
    * Autor o autores del artículo (`contentType: 'article'`).
    * `type` default `Person`; usa `Organization` para una redacción.
-   * Si falta, el schema usa la organización del sitio.
+   * Si falta, el schema usa la organización del sitio con su `@id`.
    */
   author?: SchemaAuthor | SchemaAuthor[];
+  /**
+   * Ítems visibles en esta página (`contentType: 'collection'`).
+   * Cada `url` debe ser absoluta. Alimentan el `ItemList` del JSON-LD.
+   */
+  collectionItems?: SchemaCollectionItem[];
+  /**
+   * Paginación del listado por ruta (`/blog/2`, `/blog/page/2`…).
+   * `currentPage` es 1-based. Si falta, el schema trata el listado como página 1.
+   */
+  pagination?: SchemaPagination;
 }

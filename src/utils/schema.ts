@@ -1,4 +1,5 @@
-import type { SchemaAuthor, SchemaInput } from '../types';
+import type { SchemaAuthor, SchemaCollectionItem, SchemaInput, SchemaPagination } from '../types';
+import toIsoDate from './isoDate';
 
 const authorNode = (author: SchemaAuthor) => ({
   '@type': author.type ?? 'Person',
@@ -6,10 +7,33 @@ const authorNode = (author: SchemaAuthor) => ({
   ...(author.url ? { url: author.url } : {}),
 });
 
+const collectionItemNode = (item: SchemaCollectionItem, position: number) => ({
+  '@type': 'ListItem',
+  position,
+  url: item.url,
+  ...(item.name ? { name: item.name } : {}),
+  ...(item.image ? { image: item.image } : {}),
+});
+
+const itemListNode = (items: SchemaCollectionItem[], pagination: SchemaPagination | undefined) => {
+  const currentPage = pagination?.currentPage ?? 1;
+  const pageSize = pagination?.pageSize ?? items.length;
+  const start = (currentPage - 1) * pageSize;
+
+  return {
+    '@type': 'ItemList',
+    numberOfItems: pagination?.totalItems ?? items.length,
+    itemListElement: items.map((item, index) => collectionItemNode(item, start + index + 1)),
+  };
+};
+
 /**
  * Genera el JSON-LD de la página.
- * En la home incluye `Organization`, `WebSite` y `WebPage` con `about`.
- * El resto emite `Article` o `WebPage` y referencia esos `@id`.
+ * En la home incluye `Organization` y `WebSite`.
+ * `WebPage` y `CollectionPage` de la home añaden `about`. `Article` no.
+ * El resto emite `Article`, `CollectionPage` o `WebPage` y referencia esos `@id`.
+ * `ItemList` solo si `type` es `'collection'` y hay `collectionItems`.
+ * Fechas en ISO 8601; se omiten si no son válidas. `image` solo si llega.
  */
 const getSchema = ({
   siteUrl,
@@ -27,10 +51,14 @@ const getSchema = ({
   date,
   lastmod,
   author,
+  collectionItems,
+  pagination,
 }: SchemaInput) => {
   const siteId = siteUrl.replace(/\/$/, '');
   const organizationId = `${siteId}/#organization`;
   const websiteId = `${siteId}/#website`;
+  const datePublished = toIsoDate(date);
+  const dateModified = toIsoDate(lastmod) ?? datePublished;
   const schema: Record<string, unknown>[] = [];
 
   if (isHome) {
@@ -72,8 +100,8 @@ const getSchema = ({
         inLanguage: 'es-ES',
         ...(image ? { image } : {}),
         mainEntityOfPage: url,
-        datePublished: date,
-        dateModified: lastmod,
+        ...(datePublished ? { datePublished } : {}),
+        ...(dateModified ? { dateModified } : {}),
         author: author
           ? Array.isArray(author)
             ? author.map(authorNode)
@@ -92,6 +120,23 @@ const getSchema = ({
           ...(siteLogo ? { logo: siteLogo } : {}),
         },
         isPartOf: { '@id': websiteId },
+      });
+      break;
+    case 'collection':
+      schema.push({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        inLanguage: 'es-ES',
+        isPartOf: { '@id': websiteId },
+        ...(isHome ? { about: { '@id': organizationId } } : {}),
+        publisher: { '@id': organizationId },
+        ...(collectionItems?.length
+          ? { mainEntity: itemListNode(collectionItems, pagination) }
+          : {}),
       });
       break;
     default:

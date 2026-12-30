@@ -1,4 +1,5 @@
 import type { ContentType } from './content';
+import type { MetaDate } from './layout';
 
 /** Tipo schema.org del autor de un artículo. */
 export type SchemaAuthorType = 'Person' | 'Organization';
@@ -14,6 +15,29 @@ export interface SchemaAuthor {
    * Usa `Organization` si firma una redacción o marca, no una persona.
    */
   type?: SchemaAuthorType;
+}
+
+/** Ítem visible en una página de colección (JSON-LD `ListItem`). */
+export interface SchemaCollectionItem {
+  /** URL absoluta del ítem. */
+  url: string;
+  /** Nombre o título del ítem. */
+  name?: string;
+  /** Imagen representativa. URL absoluta. */
+  image?: string;
+}
+
+/**
+ * Paginación de un listado por ruta (`/blog/2`, `/blog/page/2`…).
+ * `currentPage` es 1-based, como en `paginate()` de Astro.
+ */
+export interface SchemaPagination {
+  /** Página actual (1 = primera). */
+  currentPage: number;
+  /** Ítems por página. Sirve para continuar `position` en las páginas siguientes. */
+  pageSize: number;
+  /** Total de ítems de la colección, no solo los de esta página. */
+  totalItems: number;
 }
 
 /** Datos de entrada para generar el schema JSON-LD. */
@@ -32,20 +56,33 @@ export interface SchemaInput {
   siteSameAs?: string[];
   /** Home del sitio. En la home se emiten `WebSite` y `Organization`. */
   isHome?: boolean;
-  /** Tipo de contenido. `'article'` emite `Article`; el resto, `WebPage`. */
+  /**
+   * Tipo de contenido.
+   * `'article'` emite `Article`; `'collection'`, `CollectionPage`; el resto, `WebPage`.
+   */
   type: ContentType;
   /** URL de la página. */
   url: string;
-  /** Título de la página. En artículos alimenta `headline`. */
+  /**
+   * Título SEO de la página (`meta.title`).
+   * En artículos alimenta `headline`; en el resto, `name`.
+   */
   title: string;
   /** Descripción de la página. */
   description: string;
   /** Imagen representativa del artículo. */
   image?: string;
-  /** Fecha de publicación. */
-  date: string;
-  /** Fecha de modificación. */
-  lastmod: string;
-  /** Autor o autores del artículo. Si falta, el autor es la organización. */
+  /** Fecha de publicación. Texto parseable o `Date`; el schema la emite en ISO 8601. */
+  date: MetaDate;
+  /** Fecha de modificación. Texto parseable o `Date`; el schema la emite en ISO 8601. */
+  lastmod: MetaDate;
+  /** Autor o autores del artículo. Si falta, el autor es la organización con su `@id`. */
   author?: SchemaAuthor | SchemaAuthor[];
+  /** Ítems visibles en esta página (`contentType: 'collection'`). Sin ítems no se emite `ItemList`. */
+  collectionItems?: SchemaCollectionItem[];
+  /**
+   * Paginación del listado. Si falta, se trata como página 1
+   * y `numberOfItems` es la cantidad de `collectionItems`.
+   */
+  pagination?: SchemaPagination;
 }
