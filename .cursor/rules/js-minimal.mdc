@@ -1,0 +1,34 @@
+---
+description: JavaScript de cliente — no uses JS para lo que CSS o HTML ya resuelven; deja el script mínimo con el mismo resultado.
+globs: "**/*.{astro,js,ts,mjs}"
+alwaysApply: false
+---
+
+# JavaScript de cliente
+
+Aplica al escribir o refactorizar scripts de interfaz.
+
+No añadas JS si CSS o HTML ya producen el mismo resultado. Quita comprobaciones, listeners y compatibilidades que el markup o los estilos actuales hacen innecesarios.
+
+- Si un control está oculto o no es usable en un viewport, no hace falta un `matchMedia` para ignorar su click.
+- No dejes guardas de una implementación anterior cuando el trigger o el flujo ya cambiaron.
+- No añadas re-init, observers o eventos de framework si el proyecto no usa esa navegación o ciclo de vida.
+- No cubras casos raros de redimensionado o de desarrollo si el usuario final casi no los vive.
+- Reutiliza una sola función cuando varios cierres o resets hacen lo mismo.
+- El estado visible lo marca una clase; el script la pone o la quita y actualiza la accesibilidad (`aria-*`, textos).
+- `querySelector` y un flag de “ya iniciado” son fontanería para enlazar el DOM una vez, no comportamiento extra.
+- Si en la página solo puede existir una instancia, usa `querySelector`. Reserva `querySelectorAll` para listas reales, como varios triggers dentro de ese bloque.
+
+```js
+// Evitar: JS que duplica lo que el CSS ya oculta
+button.addEventListener('click', () => {
+  if (window.matchMedia('(min-width: 768px)').matches) return;
+  panel.classList.toggle('is-open');
+});
+
+// Preferir: el botón no se puede pulsar donde no aplica
+button.addEventListener('click', () => {
+  const open = panel.classList.toggle('is-open');
+  button.setAttribute('aria-expanded', String(open));
+});
+```

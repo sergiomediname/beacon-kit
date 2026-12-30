@@ -1,0 +1,35 @@
+---
+description: Maquetación HTML — no uses elementos innecesarios si el mismo resultado se puede lograr de forma más corta.
+globs: "**/*.{astro,html}"
+alwaysApply: false
+---
+
+# Maquetación HTML
+
+Aplica al escribir o refactorizar plantillas.
+
+No uses elementos, wrappers ni ramas duplicadas si el mismo resultado se puede obtener con menos markup.
+
+- Renderiza una sola vez lo que ambas variantes comparten.
+- Mete lo opcional dentro de ese nodo, o como hermano condicional.
+- Añade un contenedor solo si aporta semántica, agrupación real o un contexto que el padre no da.
+- Si una condición emite varios nodos, usa un fragmento: no genera HTML.
+
+```astro
+<!-- Evitar: más nodos para el mismo resultado -->
+{extra ? (
+  <div>
+    <a href={url} title={title}>{label}<Icon /></a>
+    <button type="button">...</button>
+  </div>
+) : (
+  <a href={url} title={title}>{label}</a>
+)}
+
+<!-- Preferir: mismo resultado, markup más corto -->
+<a href={url} title={title}>
+  {label}
+  {extra && <Icon />}
+</a>
+{extra && <button type="button">...</button>}
+```
