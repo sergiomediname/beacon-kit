@@ -5,6 +5,9 @@ const site = {
   name: 'Mi Sitio',
   description: 'Descripción del sitio',
   url: 'https://example.com',
+  logo: 'https://example.com/logo.png',
+  alternateName: 'MS',
+  sameAs: ['https://example.com/perfil'],
   icons: [
     { size: 'any', href: '/favicon.svg' },
     { size: '32x32', href: '/favicon-32x32.png' },
@@ -14,7 +17,7 @@ const site = {
 };
 ---
 
-{/* Uso típico de página: og:type website; twitter:card summary_large_image; sin metas article:* */}
+{/* Home: JSON-LD Organization + WebSite + WebPage (about → Organization). og:type website; twitter:card summary_large_image. isHome evita depender del pathname de este archivo de ejemplos. */}
 <DefaultLayout
   site={site}
   title="Inicio | Mi Sitio"
@@ -26,13 +29,14 @@ const site = {
     lastmod: '2026-03-01T12:00:00+01:00',
   }}
   contentType="page"
+  isHome
 >
   <nav slot="header">{/* Menu u otra cabecera */}</nav>
   <h1>Contenido</h1>
   <footer slot="footer">{/* Footer */}</footer>
 </DefaultLayout>
 
-{/* Producto: og:type website; schema WebPage (igual que page); sin metas article:* */}
+{/* Producto: og:type website; schema WebPage con isPartOf/publisher por @id; sin metas article:*. isHome false porque este archivo puede verse en /. */}
 <DefaultLayout
   site={site}
   title="Teclado | Mi Sitio"
@@ -44,14 +48,15 @@ const site = {
     lastmod: '2026-06-15T12:00:00+01:00',
   }}
   contentType="product"
+  isHome={false}
 >
   <h1>Teclado</h1>
 </DefaultLayout>
 
-{/* Artículo: og:type article; twitter:card summary_large_image; schema Article + article:published_time y article:modified_time */}
+{/* Artículo: og:type article; schema Article (headline, image, mainEntityOfPage, author Organization); article:published_time y article:modified_time. isHome false porque este archivo puede verse en /. */}
 <DefaultLayout
   site={site}
-  title="Guía | Mi Sitio"
+  title="Guía de teclados"
   meta={{
     title: 'Guía | Mi Sitio',
     description: 'Meta description del artículo',
@@ -60,14 +65,16 @@ const site = {
     lastmod: '2026-12-22T12:00:00+01:00',
   }}
   contentType="article"
+  isHome={false}
+  author={{ name: 'Equipo editorial', url: 'https://example.com/equipo', type: 'Organization' }}
 >
   <Fragment slot="head">
     <meta name="author" content="Equipo editorial" />
   </Fragment>
-  <h1>Guía</h1>
+  <h1>Guía de teclados</h1>
 </DefaultLayout>
 
-{/* 404: noindex, follow; sin OG, Twitter ni JSON-LD (tampoco article:*) */}
+{/* 404: noindex, follow; sin canonical, OG, Twitter ni JSON-LD (tampoco article:*) */}
 <DefaultLayout
   site={site}
   title="Página no encontrada"

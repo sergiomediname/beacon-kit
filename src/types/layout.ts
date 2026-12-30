@@ -1,4 +1,5 @@
 import type { ContentType, TwitterCard } from './content';
+import type { SchemaAuthor } from './schema';
 
 /** Relación HTML del icono. */
 export type SiteIconRel = 'icon' | 'apple-touch-icon';
@@ -36,8 +37,17 @@ export interface SiteInfo {
   name: string;
   /** Descripción del sitio web. */
   description: string;
-  /** URL del sitio web. */
+  /** URL absoluta del sitio web. Base de canonical, `og:url` y del JSON-LD. */
   url: string;
+  /**
+   * Logo de la organización para JSON-LD.
+   * URL absoluta. Google pide mínimo 112×112 px.
+   */
+  logo?: string;
+  /** Nombre alternativo del sitio u organización (siglas, nombre corto). */
+  alternateName?: string | string[];
+  /** Perfiles u otras URLs que identifican a la organización (`sameAs`). */
+  sameAs?: string[];
   /** Iconos del sitio. Cada ítem genera un `<link>` en el `<head>`. */
   icons?: SiteIcon[];
 }
@@ -76,4 +86,15 @@ export interface DefaultLayoutProps {
    * Define el schema JSON-LD y `og:type`: `'article'` → `article`; `'page'` y `'product'` → `website`.
    */
   contentType?: ContentType;
+  /**
+   * Home del sitio. Si falta, el layout usa `Astro.url.pathname === '/'`.
+   * En la home el JSON-LD incluye `WebSite`, `Organization` y `WebPage.about`.
+   */
+  isHome?: boolean;
+  /**
+   * Autor o autores del artículo (`contentType: 'article'`).
+   * `type` default `Person`; usa `Organization` para una redacción.
+   * Si falta, el schema usa la organización del sitio.
+   */
+  author?: SchemaAuthor | SchemaAuthor[];
 }

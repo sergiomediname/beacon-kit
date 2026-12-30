@@ -8,7 +8,7 @@ Requisito: un proyecto Astro `^7.4.14` con Node `>=22.23.4`.
 
 ## Qué incluye
 
-- Layout con meta SEO, Open Graph (`og:type` `website` o `article` según `contentType`), Twitter (`twitter:card`), JSON-LD e iconos del sitio (`site.icons`).
+- Layout con meta SEO, Open Graph (`og:type` `website` o `article` según `contentType`), Twitter (`twitter:card`), canonical/`og:url` con `site.url`, JSON-LD (`Organization`/`WebSite` en la home; `Article` o `WebPage` en cada URL) e iconos del sitio (`site.icons`).
 - Cards de producto y artículo, CTA, pill, grid, menú y breadcrumb.
 - Utilidades: schema, iconos del sitio, detección de enlaces Amazon y tipos públicos.
 - CSS de **estructura mínima** (`main.css`): clases `tk:`, tipografía base con tokens `--tk-*`, y comportamiento de layout (grid, menú, pill sobre la imagen).
@@ -82,11 +82,11 @@ Después, el proyecto añade su propio CSS. Antes de crear un componente nuevo, 
 | Utils      | schema, icons, isAmazon | `@sergiomediname/beacon-kit/utils/schema`, `.../icons`, `.../isAmazon` |
 | Types      | —                       | `@sergiomediname/beacon-kit/types`                                     |
 
-Cada carpeta de componente tiene un `README.md` con: propósito, props, variantes, ejemplo, diseño, SEO y restricciones.
+El layout y cada carpeta de componente tienen un `README.md` con: propósito, props, variantes, ejemplo, diseño, SEO y restricciones. Las utilidades (`schema`, `icons`, `isAmazon`) se documentan en esos README o en el propio módulo.
 
 ## Tipos
 
-Los contratos públicos viven en `src/types/`. Los componentes Astro hacen `export type Props = …`. `ContentType`, `OgType` y `TwitterCard` describen el tipo de página, el `og:type` y el `twitter:card` que emite el layout.
+Los contratos públicos viven en `src/types/`. Los componentes Astro hacen `export type Props = …`. `ContentType`, `OgType` y `TwitterCard` describen el tipo de página, el `og:type` y el `twitter:card` que emite el layout. `SchemaAuthor` describe el autor de un artículo en JSON-LD.
 
 ## Estilos
 

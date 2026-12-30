@@ -11,5 +11,5 @@ export type {
 } from './layout';
 export type { MenuItem, MenuLeaf, MenuLink, MenuProps } from './menu';
 export type { ProductCardProps, ProductImage, ProductLink } from './product';
-export type { SchemaInput } from './schema';
+export type { SchemaAuthor, SchemaAuthorType, SchemaInput } from './schema';
 export type { CtaProps, LinkAttrs, PillProps } from './ui';

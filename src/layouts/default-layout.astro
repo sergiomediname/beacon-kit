@@ -6,15 +6,16 @@ import getSchema from '../utils/schema';
 
 export type Props = DefaultLayoutProps;
 
-const { site, title, meta, is404 = false, contentType = 'page' } = Astro.props;
+const { site, title, meta, is404 = false, contentType = 'page', isHome, author } = Astro.props;
 
 const siteUrl = site.url ?? 'No site url';
 const siteName = site.name ?? 'No site name';
 const siteDescription = site.description ?? 'No site description';
 const iconLinks = getIconLinks(site.icons);
 
-const pageUrl = Astro.url.toString();
+const pageUrl = URL.canParse(siteUrl) ? new URL(Astro.url.pathname, siteUrl).href : Astro.url.href;
 const pageTitle = title ?? 'No title';
+const home = isHome ?? Astro.url.pathname === '/';
 
 const pageMetaData = {
   title: meta.title ?? 'No meta title',
@@ -32,12 +33,18 @@ const schema = getSchema({
   siteUrl: siteUrl,
   siteName: siteName,
   siteDescription: siteDescription,
+  siteLogo: site.logo,
+  siteAlternateName: site.alternateName,
+  siteSameAs: site.sameAs,
+  isHome: home,
   type: contentType,
   url: pageUrl,
-  title: pageMetaData.title,
+  title: pageTitle,
   description: pageMetaData.description,
+  image: meta.image,
   date: pageMetaData.date,
   lastmod: pageMetaData.lastmod,
+  author,
 });
 ---
 

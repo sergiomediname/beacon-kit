@@ -6,24 +6,27 @@ Layout HTML base con meta SEO, Open Graph, Twitter, canonical, robots, iconos de
 
 ## Variantes
 
-| Prop / modo              | Comportamiento                                                                                                 |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `contentType: 'article'` | `og:type` = `article`; JSON-LD `WebSite` + `Article`; metas `article:published_time` y `article:modified_time` |
-| `contentType: 'page'`    | `og:type` = `website` (default); JSON-LD `WebSite` + `WebPage`; sin metas `article:*`                          |
-| `contentType: 'product'` | `og:type` = `website`; JSON-LD `WebSite` + `WebPage`; sin metas `article:*`                                    |
-| `is404: true`            | `noindex, follow`; sin Open Graph, Twitter, fechas `article:*` ni JSON-LD                                      |
+| Prop / modo              | Comportamiento                                                                                     |
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
+| `contentType: 'article'` | `og:type` = `article`; JSON-LD `Article`; metas `article:published_time` y `article:modified_time` |
+| `contentType: 'page'`    | `og:type` = `website` (default); JSON-LD `WebPage`; sin metas `article:*`                          |
+| `contentType: 'product'` | `og:type` = `website`; JSON-LD `WebPage`; sin metas `article:*`                                    |
+| `isHome: true`           | JSON-LD añade `Organization` y `WebSite`; la `WebPage` de la home incluye `about`                  |
+| `is404: true`            | `noindex, follow`; sin canonical, Open Graph, Twitter, fechas `article:*` ni JSON-LD               |
 
 ## Props
 
 Tipo: `DefaultLayoutProps` (`@sergiomediname/beacon-kit/types`).
 
-| Prop          | Tipo                                                         | Requerido | Notas                                                                                                                                         |
-| ------------- | ------------------------------------------------------------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `site`        | `{ name, description, url, icons? }`                         | sí        | Datos del sitio. `icons` emite `<link rel="icon">` / `apple-touch-icon`                                                                       |
-| `title`       | `string`                                                     | sí        | `<title>` de la página                                                                                                                        |
-| `meta`        | `{ title, description, image, date, lastmod, twitterCard? }` | sí        | Description, OG, Twitter (`meta.title`); `twitterCard` default `summary_large_image`; `date`/`lastmod` alimentan `article:*` y schema Article |
-| `is404`       | `boolean`                                                    | no        | Default `false`                                                                                                                               |
-| `contentType` | `ContentType`                                                | no        | Default `'page'`. Define schema y `og:type` (`article` → `article`; `page`/`product` → `website`)                                             |
+| Prop          | Tipo                                                                 | Requerido | Notas                                                                                                                                           |
+| ------------- | -------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site`        | `{ name, description, url, logo?, alternateName?, sameAs?, icons? }` | sí        | Datos del sitio. `icons` emite `<link rel="icon">` / `apple-touch-icon`. `logo`, `alternateName` y `sameAs` alimentan `Organization` en la home |
+| `title`       | `string`                                                             | sí        | `<title>` de la página. En schema: `WebPage.name` y `Article.headline`                                                                          |
+| `meta`        | `{ title, description, image, date, lastmod, twitterCard? }`         | sí        | Description, OG, Twitter (`meta.title`); `twitterCard` default `summary_large_image`; `date`/`lastmod` alimentan `article:*` y schema Article   |
+| `is404`       | `boolean`                                                            | no        | Default `false`                                                                                                                                 |
+| `contentType` | `ContentType`                                                        | no        | Default `'page'`. Define schema y `og:type` (`article` → `article`; `page`/`product` → `website`)                                               |
+| `isHome`      | `boolean`                                                            | no        | Si falta, es home cuando `Astro.url.pathname === '/'`. En la home: `Organization`, `WebSite` y `WebPage.about`                                  |
+| `author`      | `SchemaAuthor \| SchemaAuthor[]`                                     | no        | Autor del artículo. `{ name, url?, type? }`. `type` default `Person`; usa `Organization` para redacción. Si falta, el autor es la organización  |
 
 ### Iconos (`site.icons`)
 
@@ -69,12 +72,14 @@ Ver `default-layout.examples.astro`.
 ## SEO
 
 - Documento en español: `html lang="es"` y `og:locale` `es_ES`.
-- Canonical = URL actual de Astro. Se emite también en 404.
+- Canonical y `og:url` = `Astro.url.pathname` resuelto contra `site.url`. Así el dominio es el del kit, sin `localhost` ni query. En 404 no se emite canonical.
 - Robots: `index, follow` por defecto; con `is404`, `noindex, follow`.
-- En 404 se mantienen `<title>`, meta description, robots y canonical. Se omiten Open Graph, Twitter, `article:*` y JSON-LD.
+- En 404 se mantienen `<title>`, meta description y robots. Se omiten canonical, Open Graph, Twitter, `article:*` y JSON-LD.
 - `og:type` sale de `contentType`: `'article'` → `article`; `'page'` y `'product'` → `website`. Tipo público: `OgType` (`'website' \| 'article'`).
 - `article:published_time` (`meta.date`) y `article:modified_time` (`meta.lastmod`) solo cuando `og:type` es `article` y la página no es 404.
-- `contentType: 'article'` emite schema `Article`; `'page'` y `'product'` emiten `WebPage`. JSON-LD incluye además `WebSite`.
+- En la home el JSON-LD incluye `Organization` y `WebSite`. Los `@id` se construyen quitando la barra final de `site.url`: `{site.url sin /}/#organization` y `{site.url sin /}/#website`. La `WebPage` de la home añade `about` hacia la organización. El resto de páginas solo referencia esos `@id` (`isPartOf`, `publisher`). Canonical, `og:url` y las URLs de página del schema usan la misma `pageUrl` (`pathname` + `site.url`).
+- `contentType: 'article'` emite `Article` (`headline`, `image`, `mainEntityOfPage`, `datePublished`, `dateModified`, `author`, `publisher`). `'page'` y `'product'` emiten `WebPage`.
+- `Article.publisher` incluye `@id`, `@type`, `name`, `url` y `logo` si existe. El bloque completo de `Organization` va solo en la home.
 - Twitter: emite `twitter:card`, `twitter:title`, `twitter:description` y `twitter:image`. `twitter:card` usa `meta.twitterCard` o `summary_large_image` si falta. Tipo público: `TwitterCard` (`'summary' \| 'summary_large_image'`).
 - `meta.image` debe ser URL absoluta para OG/Twitter.
 - Fechas en formato coherente (ISO preferible en proyectos).
