@@ -1,3 +1,4 @@
+import type { BreadcrumbItem } from './breadcrumb';
 import type { ContentType } from './content';
 import type { MetaDate } from './layout';
 
@@ -85,4 +86,10 @@ export interface SchemaInput {
    * y `numberOfItems` es la cantidad de `collectionItems`.
    */
   pagination?: SchemaPagination;
+  /**
+   * Migas de pan de la página. Si hay ítems, se emite `BreadcrumbList`.
+   * El JSON-LD copia `link.href` tal cual: para schema, usa URL absoluta.
+   * En la última miga, si falta `link`, `item` usa la URL de la página.
+   */
+  breadcrumbs?: BreadcrumbItem[];
 }

@@ -17,6 +17,7 @@ const {
   author,
   collectionItems,
   pagination,
+  breadcrumbs,
 } = Astro.props;
 
 const siteUrl = site.url ?? 'No site url';
@@ -60,6 +61,7 @@ const schema = getSchema({
   author,
   collectionItems,
   pagination,
+  breadcrumbs,
 });
 ---
 

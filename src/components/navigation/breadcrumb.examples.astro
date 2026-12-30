@@ -1,7 +1,8 @@
 ---
 import Breadcrumb from './breadcrumb.astro';
-// Referencia de API del markup. En producción, pasa href absolutos
-// (https://ejemplo.com/productos): el JSON-LD copia link.href tal cual.
+// Referencia de API del markup. El JSON-LD BreadcrumbList lo emite DefaultLayout
+// cuando recibe las mismas migas en la prop breadcrumbs.
+// En producción, pasa href absolutos (https://ejemplo.com/productos).
 ---
 
 <Breadcrumb

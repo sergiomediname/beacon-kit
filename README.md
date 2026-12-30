@@ -8,7 +8,7 @@ Requisito: un proyecto Astro `^7.4.14` con Node `>=22.23.4`.
 
 ## Qué incluye
 
-- Layout con meta SEO, Open Graph (`og:type` `website` o `article` según `contentType`), Twitter (`twitter:card`), canonical/`og:url` con `site.url`, JSON-LD (`Organization`/`WebSite` en la home; `Article`, `CollectionPage` o `WebPage` en cada URL) e iconos del sitio (`site.icons`).
+- Layout con meta SEO, Open Graph (`og:type` `website` o `article` según `contentType`), Twitter (`twitter:card`), canonical/`og:url` con `site.url`, JSON-LD (`Organization`/`WebSite` en la home; `Article`, `CollectionPage` o `WebPage` en cada URL; `BreadcrumbList` si hay `breadcrumbs`) e iconos del sitio (`site.icons`).
 - Cards de producto y artículo, CTA, pill, grid, menú, breadcrumb y bloques de FAQ (lista abierta y acordeón `details`, con microdata `FAQPage`).
 - Utilidades: schema, fechas ISO, iconos del sitio, detección de enlaces Amazon y tipos públicos.
 - CSS de **estructura mínima** (`main.css`): clases `tk:`, tipografía base con tokens `--tk-*`, y comportamiento de layout (grid, menú, pill sobre la imagen).
@@ -88,7 +88,7 @@ El layout y cada carpeta de componente tienen un `README.md` con: propósito, pr
 
 ## Tipos
 
-Los contratos públicos viven en `src/types/` y se importan desde `@sergiomediname/beacon-kit/types`. Los componentes Astro hacen `export type Props = …`. `ContentType`, `OgType` y `TwitterCard` describen el tipo de página, el `og:type` y el `twitter:card` que emite el layout. `MetaDate` es `string` o `Date` para `meta.date` y `meta.lastmod`. `SchemaAuthor` describe el autor de un artículo en JSON-LD. `SchemaCollectionItem` y `SchemaPagination` describen un listado paginado por ruta. `FaqProps` y `FaqItemProps` tipan los bloques de FAQ: el bloque (`title`, `ariaLabel`) y el ítem (`question`); la respuesta va en el slot.
+Los contratos públicos viven en `src/types/` y se importan desde `@sergiomediname/beacon-kit/types`. Los componentes Astro hacen `export type Props = …`. `ContentType`, `OgType` y `TwitterCard` describen el tipo de página, el `og:type` y el `twitter:card` que emite el layout. `MetaDate` es `string` o `Date` para `meta.date` y `meta.lastmod`. `SchemaAuthor` describe el autor de un artículo en JSON-LD. `SchemaCollectionItem` y `SchemaPagination` describen un listado paginado por ruta. `BreadcrumbItem` describe cada miga: el markup lo pinta `Breadcrumb` y el `BreadcrumbList` lo emite el layout cuando recibe `breadcrumbs`. `FaqProps` y `FaqItemProps` tipan los bloques de FAQ: el bloque (`title`, `ariaLabel`) y el ítem (`question`); la respuesta va en el slot.
 
 ## Estilos
 

@@ -6,17 +6,6 @@ export type Props = BreadcrumbProps;
 const { items, ariaLabel = 'Migas de pan' } = Astro.props;
 
 const lastIndex = items.length - 1;
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: items.map((item, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    name: item.label,
-    ...(item.link?.href ? { item: item.link.href } : {}),
-  })),
-};
 ---
 
 {items.length > 0 && (
@@ -50,7 +39,5 @@ const schema = {
         );
       })}
     </ol>
-
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </nav>
 )}

@@ -71,11 +71,11 @@ Tipo: `BreadcrumbProps` (`@sergiomediname/beacon-kit/types`).
 
 `BreadcrumbItem`: `{ label, link?: MenuLink }`. El último ítem se renderiza como texto con `aria-current="page"`. Un ítem intermedio sin `link` también se pinta como texto, sin `aria-current`.
 
-`link.href` alimenta el `<a>` visible y el `item` del JSON-LD. El kit copia ese valor tal cual.
+`link.href` alimenta el `<a>` visible. El JSON-LD `BreadcrumbList` lo emite `DefaultLayout` cuando recibe las mismas migas en `breadcrumbs`. El kit copia `href` tal cual.
 
 ### Ejemplo
 
-Ver `breadcrumb.examples.astro` (referencia de API en el código fuente). El ejemplo usa paths relativos (`/`, `/productos`) para ilustrar el markup. En producción, pasa URLs absolutas en `link.href` para el schema.
+Ver `breadcrumb.examples.astro` (referencia de API en el código fuente). El ejemplo usa paths relativos (`/`, `/productos`) para ilustrar el markup. En producción, pasa URLs absolutas en `link.href` y las mismas migas a `DefaultLayout` (`breadcrumbs`) para el schema.
 
 ### Reglas de diseño
 
@@ -87,14 +87,16 @@ Ver `breadcrumb.examples.astro` (referencia de API en el código fuente). El eje
 
 - `<nav aria-label="…">` + lista ordenada.
 - Página actual: `aria-current="page"`, sin enlace.
-- Emite JSON-LD `BreadcrumbList` dentro del `<nav>`. El layout emite el JSON-LD de página (`WebPage`, `Article`, etc.) en el `<head>`.
-- Cada miga del schema lleva `position` y `name`. Si el ítem tiene `link.href`, ese valor se copia tal cual a `item`.
-- El kit no resuelve paths ni aplica `site.url`. Para el schema, el consumidor debe pasar URLs absolutas (`https://ejemplo.com/productos`). El mismo `href` se usa en el HTML.
-- La última miga puede ir sin `link`: el `ListItem` entra en el schema con `name` y `position`, sin `item`. Google usa entonces la URL de la página.
+- El componente pinta el `<nav>`. El JSON-LD `BreadcrumbList` va en el `<head>`, dentro del array que emite `DefaultLayout` junto al schema de página (`WebPage`, `Article`, etc.).
+- Pasa las mismas migas a `<Breadcrumb items={…}>` y a `DefaultLayout` (`breadcrumbs={…}`). Sin `breadcrumbs` en el layout no hay `BreadcrumbList`.
+- Cada miga del schema lleva `position`, `name` e `item`. Si el ítem tiene `link.href`, ese valor se copia tal cual a `item`.
+- El kit no resuelve paths ni aplica `site.url` a los `href` de las migas. Para el schema, el consumidor debe pasar URLs absolutas (`https://ejemplo.com/productos`). El mismo `href` se usa en el HTML.
+- La última miga puede ir sin `link`: en el HTML sigue siendo texto con `aria-current="page"`. En el JSON-LD, `item` usa la misma URL que el canonical de la página. Si esa miga trae `link.href`, el schema copia ese valor.
+- En 404 el layout omite su JSON-LD, incluido `BreadcrumbList`.
 
 ### Restricciones
 
 - Importar como `@sergiomediname/beacon-kit/navigation/breadcrumb`.
-- No meter las migas en `DefaultLayout`; el consumidor las coloca en la página.
+- El markup de las migas va en la página, dentro de `<main>`. `DefaultLayout` recibe `breadcrumbs` solo para el JSON-LD; no pinta el `<nav>`.
 - Si `items` está vacío, no se renderiza nada.
 - El kit no absolutiza las URLs de las migas. Esa lógica vive en el proyecto consumidor: resolver cada path contra `site.url` al armar `items`.

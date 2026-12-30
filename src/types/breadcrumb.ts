@@ -7,7 +7,8 @@ export interface BreadcrumbItem {
   /**
    * Destino del ítem. Opcional en el último (página actual).
    * Si falta en un ítem intermedio, se renderiza como texto sin enlace.
-   * El JSON-LD copia `href` tal cual: para schema, usa URL absoluta.
+   * El JSON-LD del layout copia `href` tal cual: para schema, usa URL absoluta.
+   * En la última miga, si falta `link`, el schema usa la URL de la página.
    */
   link?: MenuLink;
 }

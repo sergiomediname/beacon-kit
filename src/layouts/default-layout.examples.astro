@@ -1,4 +1,5 @@
 ---
+import Breadcrumb from '../components/navigation/breadcrumb.astro';
 import DefaultLayout from './default-layout.astro';
 
 const site = {
@@ -15,6 +16,11 @@ const site = {
     { size: '180x180', href: '/apple-touch-icon.png', rel: 'apple-touch-icon' },
   ],
 };
+
+const productBreadcrumbs = [
+  { label: 'Inicio', link: { href: 'https://example.com/', title: 'Ir al inicio' } },
+  { label: 'Teclado' },
+];
 ---
 
 {/* Home: JSON-LD Organization + WebSite + WebPage (about → Organization). og:type website; twitter:card summary_large_image. isHome evita depender del pathname de este archivo de ejemplos. */}
@@ -36,7 +42,7 @@ const site = {
   <footer slot="footer">{/* Footer */}</footer>
 </DefaultLayout>
 
-{/* Producto: og:type website; schema WebPage con isPartOf/publisher por @id; sin metas article:*. isHome false porque este archivo puede verse en /. */}
+{/* Producto: og:type website; schema WebPage con isPartOf/publisher por @id; sin metas article:*. breadcrumbs alimentan BreadcrumbList en el JSON-LD del head. La última miga no lleva link: el HTML la pinta como texto y el schema usa la URL de la página. El markup visible va en el contenido. isHome false porque este archivo puede verse en /. */}
 <DefaultLayout
   site={site}
   title="Teclado | Mi Sitio"
@@ -49,7 +55,9 @@ const site = {
   }}
   contentType="product"
   isHome={false}
+  breadcrumbs={productBreadcrumbs}
 >
+  <Breadcrumb items={productBreadcrumbs} />
   <h1>Teclado</h1>
 </DefaultLayout>
 

@@ -1,4 +1,10 @@
-import type { SchemaAuthor, SchemaCollectionItem, SchemaInput, SchemaPagination } from '../types';
+import type {
+  BreadcrumbItem,
+  SchemaAuthor,
+  SchemaCollectionItem,
+  SchemaInput,
+  SchemaPagination,
+} from '../types';
 import toIsoDate from './isoDate';
 
 const authorNode = (author: SchemaAuthor) => ({
@@ -14,6 +20,17 @@ const collectionItemNode = (item: SchemaCollectionItem, position: number) => ({
   ...(item.name ? { name: item.name } : {}),
   ...(item.image ? { image: item.image } : {}),
 });
+
+const breadcrumbItemNode = (item: BreadcrumbItem, position: number, pageUrl?: string) => {
+  const href = item.link?.href || pageUrl;
+
+  return {
+    '@type': 'ListItem',
+    position,
+    name: item.label,
+    ...(href ? { item: href } : {}),
+  };
+};
 
 const itemListNode = (items: SchemaCollectionItem[], pagination: SchemaPagination | undefined) => {
   const currentPage = pagination?.currentPage ?? 1;
@@ -33,6 +50,8 @@ const itemListNode = (items: SchemaCollectionItem[], pagination: SchemaPaginatio
  * `WebPage` y `CollectionPage` de la home añaden `about`. `Article` no.
  * El resto emite `Article`, `CollectionPage` o `WebPage` y referencia esos `@id`.
  * `ItemList` solo si `type` es `'collection'` y hay `collectionItems`.
+ * `BreadcrumbList` solo si hay `breadcrumbs`.
+ * La última miga usa `link.href` o, si falta, la URL de la página.
  * Fechas en ISO 8601; se omiten si no son válidas. `image` solo si llega.
  */
 const getSchema = ({
@@ -53,6 +72,7 @@ const getSchema = ({
   author,
   collectionItems,
   pagination,
+  breadcrumbs,
 }: SchemaInput) => {
   const siteId = siteUrl.replace(/\/$/, '');
   const organizationId = `${siteId}/#organization`;
@@ -153,6 +173,16 @@ const getSchema = ({
         publisher: { '@id': organizationId },
       });
       break;
+  }
+
+  if (breadcrumbs?.length) {
+    schema.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((item, index) =>
+        breadcrumbItemNode(item, index + 1, index === breadcrumbs.length - 1 ? url : undefined),
+      ),
+    });
   }
 
   return schema;

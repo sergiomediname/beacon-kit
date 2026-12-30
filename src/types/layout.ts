@@ -1,3 +1,4 @@
+import type { BreadcrumbItem } from './breadcrumb';
 import type { ContentType, TwitterCard } from './content';
 import type { SchemaAuthor, SchemaCollectionItem, SchemaPagination } from './schema';
 
@@ -123,4 +124,11 @@ export interface DefaultLayoutProps {
    * `currentPage` es 1-based. Si falta, el schema trata el listado como página 1.
    */
   pagination?: SchemaPagination;
+  /**
+   * Migas de pan de la página. Alimentan el `BreadcrumbList` del JSON-LD en el `<head>`.
+   * El markup visible sigue en el componente `Breadcrumb`, dentro del contenido.
+   * Cada `link.href` debe ser absoluta para el schema. Sin ítems no se emite `BreadcrumbList`.
+   * En la última miga, si falta `link`, el JSON-LD usa la misma URL que el canonical.
+   */
+  breadcrumbs?: BreadcrumbItem[];
 }
