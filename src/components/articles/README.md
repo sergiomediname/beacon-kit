@@ -77,7 +77,7 @@ import ArticleCard from '@sergiomediname/beacon-kit/articles/article-card';
 
 ## Ejemplo
 
-Ver `article-card.examples.astro`.
+Ver `article-card.examples.astro` (referencia de API en el código fuente).
 
 ## Reglas de diseño
 
@@ -96,6 +96,7 @@ Ver `article-card.examples.astro`.
 
 ## Restricciones
 
+- Importar como `@sergiomediname/beacon-kit/articles/article-card`.
 - No confundir con ProductCard: aquí `link` es `string`.
 - No duplicar en el consumidor; componer listados con `Grid` + `GridItem`.
 - El toolkit no pinta metadatos: iconos, fechas y autor van en el slot `meta`.

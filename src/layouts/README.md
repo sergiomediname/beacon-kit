@@ -64,7 +64,7 @@ icons: [
 
 ## Ejemplo
 
-Ver `default-layout.examples.astro`.
+Ver `default-layout.examples.astro` (referencia de API en el código fuente).
 
 ## Reglas de diseño
 

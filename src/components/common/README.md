@@ -48,6 +48,7 @@ import ProductCard from '@sergiomediname/beacon-kit/products/product-card';
 
 ## Restricciones
 
+- Importar como `@sergiomediname/beacon-kit/common/grid` y `@sergiomediname/beacon-kit/common/grid-item`.
 - No anidar `Grid` dentro de `GridItem` sin necesidad.
 - No sustituir por `div`s sueltos si el contenido es una colección homogénea.
 - Siempre emparejar `Grid` + `GridItem` (no meter cards sueltas como hijos directos si esperas estilos de ítem).

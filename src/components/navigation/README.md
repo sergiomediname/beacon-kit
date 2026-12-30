@@ -31,7 +31,7 @@ Tipo: `MenuProps` (`@sergiomediname/beacon-kit/types`).
 
 ### Ejemplo
 
-Ver `menu.examples.astro`.
+Ver `menu.examples.astro` (referencia de API en el código fuente).
 
 ### Reglas de diseño
 
@@ -47,6 +47,7 @@ Ver `menu.examples.astro`.
 
 ### Restricciones
 
+- Importar como `@sergiomediname/beacon-kit/navigation/menu`.
 - Solo **un** nivel de `children` (no árboles profundos).
 - No crear otro menú paralelo en el consumidor sin razón; extiende props/estilos aquí.
 - Requiere JS en cliente para el toggle móvil (compatible con `astro:page-load`).
@@ -72,7 +73,7 @@ Tipo: `BreadcrumbProps` (`@sergiomediname/beacon-kit/types`).
 
 ### Ejemplo
 
-Ver `breadcrumb.examples.astro`.
+Ver `breadcrumb.examples.astro` (referencia de API en el código fuente).
 
 ### Reglas de diseño
 

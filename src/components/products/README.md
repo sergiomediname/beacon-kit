@@ -51,7 +51,7 @@ Cuando uses el slot, `image` en props puede omitirse: la card no pinta su `<img>
 
 ## Ejemplo
 
-Ver `product-card.examples.astro`.
+Ver `product-card.examples.astro` (referencia de API en el código fuente).
 
 ## Reglas de diseño
 
@@ -70,6 +70,7 @@ Ver `product-card.examples.astro`.
 
 ## Restricciones
 
+- Importar como `@sergiomediname/beacon-kit/products/product-card`.
 - `link` es objeto (`href`), no string (a diferencia de ArticleCard).
 - No duplicar esta card en el proyecto consumidor.
 - Para listados, componer con `Grid` + `GridItem`.

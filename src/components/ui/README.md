@@ -51,6 +51,7 @@ import Cta from '@sergiomediname/beacon-kit/ui/cta';
 
 ### Restricciones
 
+- Importar como `@sergiomediname/beacon-kit/ui/cta`.
 - No uses `<button>` aquí: es navegación, no acción de formulario.
 - Prefiere Cta frente a `<a class="btn">` ad hoc.
 
@@ -96,5 +97,6 @@ import Pill from '@sergiomediname/beacon-kit/ui/pill';
 
 ### Restricciones
 
+- Importar como `@sergiomediname/beacon-kit/ui/pill`.
 - Solo texto corto; no meter iconos complejos ni enlaces dentro.
 - El estilo base es `tk:pill`; el contexto añade modificadores vía `class`.

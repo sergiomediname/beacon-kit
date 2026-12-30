@@ -47,7 +47,7 @@ En local, si el kit está en otra carpeta:
 }
 ```
 
-Los imports públicos salen de los `exports` del paquete. No hace falta duplicar paths de TypeScript hacia `src/`.
+Los imports públicos salen de los `exports` del paquete: cada entrada es un módulo concreto (componente, utilidad, tipos o CSS). El inventario de abajo es la lista completa. No hace falta duplicar paths de TypeScript hacia `src/`.
 
 Ejemplo:
 
@@ -81,12 +81,13 @@ Después, el proyecto añade su propio CSS. Antes de crear un componente nuevo, 
 | Common     | Grid, GridItem                   | `@sergiomediname/beacon-kit/common/grid`, `.../grid-item`                             |
 | Utils      | schema, isoDate, icons, isAmazon | `@sergiomediname/beacon-kit/utils/schema`, `.../isoDate`, `.../icons`, `.../isAmazon` |
 | Types      | —                                | `@sergiomediname/beacon-kit/types`                                                    |
+| Styles     | main.css                         | `@sergiomediname/beacon-kit/styles/main.css`                                          |
 
-El layout y cada carpeta de componente tienen un `README.md` con: propósito, props, variantes, ejemplo, diseño, SEO y restricciones. Las utilidades (`schema`, `isoDate`, `icons`, `isAmazon`) se documentan en esos README o en el propio módulo.
+El layout y cada carpeta de componente tienen un `README.md` con: propósito, props, variantes, ejemplo, diseño, SEO y restricciones. Las utilidades (`schema`, `isoDate`, `icons`, `isAmazon`) se documentan en esos README o en el propio módulo. Los `*.examples.astro` son referencia de API en el código fuente; el consumidor importa el módulo del inventario.
 
 ## Tipos
 
-Los contratos públicos viven en `src/types/`. Los componentes Astro hacen `export type Props = …`. `ContentType`, `OgType` y `TwitterCard` describen el tipo de página, el `og:type` y el `twitter:card` que emite el layout. `MetaDate` es `string` o `Date` para `meta.date` y `meta.lastmod`. `SchemaAuthor` describe el autor de un artículo en JSON-LD. `SchemaCollectionItem` y `SchemaPagination` describen un listado paginado por ruta.
+Los contratos públicos viven en `src/types/` y se importan desde `@sergiomediname/beacon-kit/types`. Los componentes Astro hacen `export type Props = …`. `ContentType`, `OgType` y `TwitterCard` describen el tipo de página, el `og:type` y el `twitter:card` que emite el layout. `MetaDate` es `string` o `Date` para `meta.date` y `meta.lastmod`. `SchemaAuthor` describe el autor de un artículo en JSON-LD. `SchemaCollectionItem` y `SchemaPagination` describen un listado paginado por ruta.
 
 ## Estilos
 
@@ -140,7 +141,7 @@ En estilos nuevos del kit, usa `var(--tk-*)` cuando exista un token equivalente.
 ## Para agentes IA
 
 1. Lee este README y el `README.md` del componente relevante.
-2. Revisa `*.examples.astro` si existe.
+2. Revisa `*.examples.astro` si existe. Es referencia de API; importa el módulo del inventario.
 3. Usa los tipos de `@sergiomediname/beacon-kit/types`.
 4. No dupliques cards, CTAs, grids o layouts existentes.
 5. El kit es un **esqueleto sin diseño**: el look lo aporta el CSS del consumidor.
