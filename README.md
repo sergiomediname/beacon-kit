@@ -11,7 +11,7 @@ Requisito: un proyecto Astro `^7.4.14` con Node `>=22.23.4`.
 - Layout con meta SEO, Open Graph (`og:type` `website` o `article` según `contentType`), Twitter (`twitter:card`), canonical/`og:url` con `site.url`, JSON-LD (`Organization`/`WebSite` en la home; `Article`, `CollectionPage` o `WebPage` en cada URL; `BreadcrumbList` si hay `breadcrumbs`) e iconos del sitio (`site.icons`).
 - Cards de producto y artículo, CTA, pill, grid, menú, breadcrumb y bloques de FAQ (lista abierta y acordeón `details`, con microdata `FAQPage`).
 - Utilidades: schema, fechas ISO, iconos del sitio, detección de enlaces Amazon y tipos públicos.
-- CSS de **estructura mínima** (`main.css`): clases `tk:`, tipografía base con tokens `--tk-*`, y comportamiento de layout (grid, menú, pill sobre la imagen).
+- CSS de **estructura mínima** (`main.css`): clases `tk:`, tipografía base con tokens `--tk-*`, y comportamiento de layout (grid, menú, breadcrumb, FAQ, pill sobre la imagen y recorte de la imagen de ProductCard).
 
 ## Qué no incluye
 
@@ -94,7 +94,7 @@ Los contratos públicos viven en `src/types/` y se importan desde `@sergiomedina
 
 El kit **no trae diseño**. `main.css` es el esqueleto: reset tipográfico ligero, tokens `--tk-*` y reglas estructurales para que los componentes funcionen.
 
-Prefijo de clases: `tk:`. Convención BEM plana (ver skill `bem-conventions`). El consumidor estiliza esas clases.
+Prefijo de clases: `tk:`. Convención BEM (ver skill `bem-conventions`). El CSS compilado usa selectores planos. El consumidor estiliza esas clases.
 
 Los tokens `--tk-*` viven en `:root` (`src/assets/scss/utils/_variables.scss`). Los valores del kit son defaults de tipografía: el proyecto puede sustituirlos por los que quiera, sin editar el paquete.
 

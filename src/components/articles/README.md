@@ -33,7 +33,7 @@ Tipo: `ArticleCardProps` (`@sergiomediname/beacon-kit/types`).
 | `image` | Sustituye el `<img>` por defecto. Úsalo con Cloudinary, Unpic, Astro `<Image />`, `<picture>` u otro CDN |
 | `meta`  | Contenido libre del footer (fecha, autor, categoría…). Lo maquetas tú                                    |
 
-El slot `image` existe para no acoplar la card a un proveedor. Si el proyecto usa Cloudinary (`CldImage`), Unpic, `astro:assets` u otro componente de imagen, pásalo con `slot="image"` y conserva la clase `tk:article-card__image` para el layout. La prop `image` sigue siendo obligatoria (puedes pasar datos dummy): el slot sustituye el markup y el tipo de la card se mantiene.
+El slot `image` existe para no acoplar la card a un proveedor. Si el proyecto usa Cloudinary (`CldImage`), Unpic, `astro:assets` u otro componente de imagen, pásalo con `slot="image"` y conserva la clase `tk:article-card__image` para que el CSS del consumidor pueda apuntar a la imagen. El kit no incluye SCSS de ArticleCard. La prop `image` sigue siendo obligatoria (puedes pasar datos dummy): el slot sustituye el markup y el tipo de la card se mantiene.
 
 ```astro
 <ArticleCard
@@ -84,7 +84,7 @@ Ver `article-card.examples.astro` (referencia de API en el código fuente).
 - Prefijo BEM: `tk:article-card`.
 - Título e imagen apuntan al mismo `link`.
 - El contenido de `meta` lo define el consumidor; la card solo reserva el hueco del footer.
-- El kit solo aporta el esqueleto; el aspecto de la card lo define el CSS del consumidor.
+- El kit no incluye CSS de ArticleCard. El aspecto de la card lo define el CSS del consumidor. Si hay `pill`, `_pill.scss` la coloca sobre el padre de la pastilla.
 
 ## SEO / a11y
 

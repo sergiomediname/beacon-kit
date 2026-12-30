@@ -11,7 +11,7 @@ El paquete es un **kit limpio / esqueleto**: markup, clases `tk:`, SEO y utilida
 
 ## Flujo obligatorio
 
-1. Lee `packages/README.md` (inventario).
+1. Lee `README.md` del paquete (inventario).
 2. Abre el `README.md` de la carpeta del componente candidato.
 3. Si hay `*.examples.astro`, úsalo como referencia de API. El consumidor importa el módulo del inventario.
 4. Importa el path del inventario (`@sergiomediname/beacon-kit/layouts/default-layout`, `.../products/product-card`, etc.) y tipa con `@sergiomediname/beacon-kit/types`.

@@ -11,7 +11,7 @@ Aplica al cambiar tipografía del esqueleto o al escribir CSS del consumidor sob
 
 Los estilos del kit usan **variables CSS** `--tk-*` en `:root` (`src/assets/scss/utils/_variables.scss`). Los valores del paquete son **defaults**. El proyecto consumidor puede sustituirlos por los que quiera.
 
-Lista y tabla: `packages/README.md` → Estilos.
+Lista y tabla: `README.md` del paquete → Estilos.
 
 ## Cómo tematizar (proyecto consumidor)
 
@@ -28,7 +28,8 @@ Carga `main.css` y redefine después:
 
 - Consume el token: `font-size: var(--tk-headline-2--font-size)`.
 - Si hace falta un valor nuevo compartido, decláralo como `--tk-*` en `_variables.scss`.
-- Compila SCSS a `src/assets/css/main.css` (`sass:watch` / `sass:build`).
+- Compila SCSS a `src/assets/css/main.css` con `sass:watch`. Ese es el archivo que exporta el paquete (`./styles/main.css`).
+- `sass:build` escribe `src/assets/css/main.min.css` comprimido; el paquete no lo exporta.
 
 ## No hacer
 

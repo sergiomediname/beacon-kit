@@ -2,7 +2,7 @@
 
 ## Para qué sirve
 
-Card de producto (afiliación / catálogo) con imagen, pastilla opcional, descripción y CTA opcional. Detecta enlaces Amazon y abre en nueva pestaña con `rel` seguro. Los atributos de tracking de `link.attrs` se aplican a todos los enlaces de la card.
+Card de producto (afiliación / catálogo) con imagen, pastilla opcional, descripción y CTA opcional. Detecta enlaces Amazon absolutos `http(s)` y abre en nueva pestaña con `rel="noopener noreferrer nofollow sponsored"`. Los atributos de tracking de `link.attrs` se aplican a todos los enlaces de la card.
 
 ## Variantes
 
@@ -57,7 +57,7 @@ Ver `product-card.examples.astro` (referencia de API en el código fuente).
 
 - Prefijo BEM: `tk:product-card`, `tk:product-card__*`.
 - Un producto por card; no meter grids dentro.
-- El kit solo aporta el esqueleto; el aspecto de la card lo define el CSS del consumidor.
+- Estilos estructurales en `main.css` (fuente: `src/assets/scss/components/_product-card.scss`): la imagen usa `aspect-ratio: 1/1`, `object-fit: cover` y ocupa el ancho; el header es `position: relative`; el título usa `--tk-font-bold`. El resto del aspecto lo define el CSS del consumidor.
 
 ## SEO
 
@@ -66,6 +66,7 @@ Ver `product-card.examples.astro` (referencia de API en el código fuente).
 - El título visible es texto plano; el destino va en la imagen y en el CTA.
 - Preferir URLs canónicas de producto en `link.href`.
 - Tracking de afiliado (`data-*`, eventos) va en `link.attrs`; la card lo replica en imagen y CTA.
+- En Amazon, el `rel` emitido es `noopener noreferrer nofollow sponsored`. La detección exige URL absoluta `http(s)`.
 - No uses `id` en `link.attrs`: se repetiría en todos los enlaces de la card.
 
 ## Restricciones

@@ -6,7 +6,7 @@ Componentes de navegación reutilizables.
 
 ### Para qué sirve
 
-Navegación principal con un nivel de submenú. En desktop (`min-width: 768px`) la lista va en fila; el submenú se abre con hover o `:focus-within` y el chevron va dentro del padre. En móvil (`max-width: 767px`) el panel es un drawer: lo abre y lo cierra el botón hamburguesa. Si el padre tiene URL, el enlace navega y el submenú lo abre el botón chevron (`tk:menu__trigger`). Si el padre no tiene URL, el propio padre es el botón. En móvil solo puede haber un submenú abierto: al abrir otro, el anterior se cierra. El drawer se cierra con un segundo clic en la hamburguesa, con el overlay o con Escape; al cerrarlo también se cierran los submenús.
+Navegación principal con un nivel de submenú. En desktop (`min-width: 768px`) la lista va en fila; el submenú se abre con hover o `:focus-within` y el chevron va dentro del padre. En móvil (`max-width: 767px`) el panel es un drawer: lo abre y lo cierra el botón hamburguesa. Si el padre tiene URL, el enlace navega y el submenú lo abre el botón chevron (`tk:menu__trigger`). Si el padre no tiene URL, el propio padre es el botón. En móvil solo puede haber un submenú abierto: al abrir otro, el anterior se cierra. El drawer se cierra con un segundo clic en la hamburguesa, con el overlay o con Escape; al cerrarlo también se cierran los submenús. Escape ejecuta el mismo cierre aunque el viewport sea desktop.
 
 ### Variantes
 
@@ -123,6 +123,7 @@ Ver `menu.examples.astro` (referencia de API en el código fuente).
 - Solo **un** nivel de `children` (no árboles profundos).
 - Un solo menú por página: el script enlaza el primer `[data-tk-menu]`.
 - El toggle móvil (drawer y submenú) usa JS de cliente. En desktop el submenú abre con hover/focus.
+- Escape cierra el drawer y los submenús en cualquier viewport.
 
 ---
 
@@ -153,7 +154,7 @@ Ver `breadcrumb.examples.astro` (referencia de API en el código fuente). El eje
 
 - Prefijo BEM: `tk:breadcrumb`, `tk:breadcrumb__*`.
 - Separador `/` con `aria-hidden` (estructural; el look & feel puede sobrescribir).
-- Estilos estructurales en el componente.
+- Estilos estructurales en `main.css` (fuente: `src/assets/scss/components/_breadcrumb.scss`). El componente no lleva `<style>`.
 
 ### SEO / a11y
 
