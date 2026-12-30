@@ -20,7 +20,7 @@ El paquete es un **kit limpio / esqueleto**: markup, clases `tk:`, SEO y utilida
 
 ## No hacer
 
-- Duplicar ProductCard / ArticleCard / Cta / Pill / Grid / Menu / Breadcrumb / DefaultLayout.
+- Duplicar ProductCard / ArticleCard / Cta / Pill / Grid / Menu / Breadcrumb / Faq / FaqItem / FaqDetails / FaqDetailsItem / DefaultLayout.
 - Inventar props distintas a las tipadas sin actualizar `src/types`.
 - Usar aliases internos del paquete (`@assets`, `@utils`) desde el consumidor.
 - Importar `*.examples.astro` o ficheros sueltos de `src/types`.

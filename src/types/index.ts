@@ -1,6 +1,7 @@
 export type { ArticleCardProps, ArticleImage } from './article';
 export type { BreadcrumbItem, BreadcrumbProps } from './breadcrumb';
 export type { ContentType, OgType, TwitterCard } from './content';
+export type { FaqItemProps, FaqProps } from './faq';
 export type {
   DefaultLayoutProps,
   MetaDate,

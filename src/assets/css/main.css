@@ -94,6 +94,27 @@ h5 {
   text-decoration: none;
 }
 
+.tk\:faq__list {
+  margin: 0;
+  padding: 0;
+}
+
+.tk\:faq__item {
+  margin: 0;
+}
+
+.tk\:faq__question {
+  margin: 0;
+}
+
+.tk\:faq__answer {
+  margin: 0;
+}
+
+.tk\:faq__question--summary {
+  cursor: pointer;
+}
+
 .tk\:grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
