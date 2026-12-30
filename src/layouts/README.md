@@ -59,7 +59,7 @@ icons: [
 | Slot     | Uso                                                 |
 | -------- | --------------------------------------------------- |
 | default  | Contenido principal (`<main>`)                      |
-| `header` | Cabecera (menú, etc.)                               |
+| `header` | Cabecera. `Menu` ya incluye su `<nav>`              |
 | `footer` | Pie                                                 |
 | `head`   | Tags extra en `<head>`. Se renderiza también en 404 |
 

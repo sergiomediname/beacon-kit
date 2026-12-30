@@ -37,7 +37,9 @@ const productBreadcrumbs = [
   contentType="page"
   isHome
 >
-  <nav slot="header">{/* Menu u otra cabecera */}</nav>
+  <Fragment slot="header">
+    {/* Coloca aquí <Menu /> u otra cabecera. Menu ya incluye su <nav>. */}
+  </Fragment>
   <h1>Contenido</h1>
   <footer slot="footer">{/* Footer */}</footer>
 </DefaultLayout>

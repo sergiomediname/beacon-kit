@@ -11,7 +11,7 @@ export type {
   SiteIconRel,
   SiteInfo,
 } from './layout';
-export type { MenuItem, MenuLeaf, MenuLink, MenuProps } from './menu';
+export type { MenuBranch, MenuItem, MenuLeaf, MenuLink, MenuProps } from './menu';
 export type { ProductCardProps, ProductImage, ProductLink } from './product';
 export type {
   SchemaAuthor,
