@@ -1,7 +1,7 @@
 {
   "name": "@sergiomediname/beacon-kit",
   "version": "1.0.0",
-  "description": "Kit Astro para webs de contenido monetizadas con Amazon Afiliados o AdSense",
+  "description": "Kit de componentes y herramientas para proyectos de afiliados con Astro. Esqueleto limpio: markup, SEO y utilidades; el diseño lo pone el consumidor.",
   "files": [
     "src",
     "README.md"
@@ -20,15 +20,24 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "exports": {
-    "./articles/*": "./src/components/articles/*.astro",
-    "./common/*": "./src/components/common/*.astro",
-    "./layouts/*": "./src/layouts/*.astro",
-    "./navigation/*": "./src/components/navigation/*.astro",
-    "./products/*": "./src/components/products/*.astro",
-    "./ui/*": "./src/components/ui/*.astro",
-    "./utils/*": "./src/utils/*.ts",
+    "./articles/article-card": "./src/components/articles/article-card.astro",
+    "./common/grid": "./src/components/common/grid.astro",
+    "./common/grid-item": "./src/components/common/grid-item.astro",
+    "./content/faq": "./src/components/content/faq.astro",
+    "./content/faq-details": "./src/components/content/faq-details.astro",
+    "./content/faq-details-item": "./src/components/content/faq-details-item.astro",
+    "./content/faq-item": "./src/components/content/faq-item.astro",
+    "./layouts/default-layout": "./src/layouts/default-layout.astro",
+    "./navigation/breadcrumb": "./src/components/navigation/breadcrumb.astro",
+    "./navigation/menu": "./src/components/navigation/menu.astro",
+    "./products/product-card": "./src/components/products/product-card.astro",
+    "./ui/cta": "./src/components/ui/cta.astro",
+    "./ui/pill": "./src/components/ui/pill.astro",
+    "./utils/icons": "./src/utils/icons.ts",
+    "./utils/isoDate": "./src/utils/isoDate.ts",
+    "./utils/isAmazon": "./src/utils/isAmazon.ts",
+    "./utils/schema": "./src/utils/schema.ts",
     "./types": "./src/types/index.ts",
-    "./types/*": "./src/types/*.ts",
     "./styles/main.css": "./src/assets/css/main.css"
   },
   "keywords": [
@@ -37,7 +46,8 @@
     "seo",
     "affiliate",
     "adsense",
-    "components"
+    "components",
+    "skeleton"
   ],
   "author": "Sergio Medina (https://github.com/sergiomediname)",
   "license": "ISC",

@@ -13,12 +13,19 @@ import ProductCard from './product-card.astro';
   link={{
     href: 'https://www.amazon.es/dp/ejemplo',
     title: 'Ver auriculares en Amazon',
+    attrs: {
+      'data-product-id': 'auriculares-bt',
+      'data-event': 'affiliate_click',
+    },
   }}
   pill="Oferta"
   buttonLabel="Ver en Amazon"
 />
 
-{/* Imagen vía slot (CDN / componente propio). Omite buttonLabel. */}
+{/*
+  Imagen vía slot: Cloudinary (CldImage), Unpic, Astro <Image />, <picture> u otro CDN.
+  Conserva la clase tk:product-card__image. Omite buttonLabel.
+*/}
 <ProductCard
   title="Teclado mecánico"
   description="Switches táctiles, RGB."

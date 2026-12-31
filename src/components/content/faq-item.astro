@@ -1,0 +1,23 @@
+---
+import type { FaqItemProps } from '../../types';
+
+export type Props = FaqItemProps;
+
+const { question } = Astro.props;
+---
+
+<div class="tk:faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+  <dt class="tk:faq__question" itemprop="name">
+    {question}
+  </dt>
+  <dd
+    class="tk:faq__answer"
+    itemscope
+    itemprop="acceptedAnswer"
+    itemtype="https://schema.org/Answer"
+  >
+    <div itemprop="text">
+      <slot />
+    </div>
+  </dd>
+</div>

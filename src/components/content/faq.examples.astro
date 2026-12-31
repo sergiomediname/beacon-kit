@@ -1,0 +1,14 @@
+---
+// Par: Faq + FaqItem. No uses FaqDetailsItem aquí.
+import Faq from './faq.astro';
+import FaqItem from './faq-item.astro';
+---
+
+<Faq title="Preguntas frecuentes">
+  <FaqItem question="¿Hacéis envíos a Canarias?">
+    Sí. Consulta plazos y condiciones en <a href="/envios">envíos</a>.
+  </FaqItem>
+  <FaqItem question="¿Puedo devolver un producto?">
+    Tienes 30 días. El detalle está en <a href="/devoluciones">devoluciones</a>.
+  </FaqItem>
+</Faq>

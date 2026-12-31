@@ -1,0 +1,23 @@
+---
+import type { FaqProps } from '../../types';
+
+export type Props = FaqProps;
+
+const { title, ariaLabel } = Astro.props;
+const hasItems = Astro.slots.has('default');
+const sectionLabel = ariaLabel ?? title ?? 'Preguntas frecuentes';
+---
+
+{hasItems && (
+  <section
+    class="tk:faq tk:faq--details"
+    aria-label={sectionLabel}
+    itemscope
+    itemtype="https://schema.org/FAQPage"
+  >
+    {title && <h2 class="tk:faq__title">{title}</h2>}
+    <div class="tk:faq__list">
+      <slot />
+    </div>
+  </section>
+)}

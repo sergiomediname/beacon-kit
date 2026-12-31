@@ -1,39 +1,67 @@
 ---
 import '../assets/css/main.css';
-import type { DefaultLayoutProps } from '../types';
+import type { DefaultLayoutProps, OgType, TwitterCard } from '../types';
+import getIconLinks from '../utils/icons';
+import toIsoDate from '../utils/isoDate';
 import getSchema from '../utils/schema';
 
 export type Props = DefaultLayoutProps;
 
-const { site, title, meta, is404 = false, contentType = 'page' } = Astro.props;
+const {
+  site,
+  title,
+  meta,
+  is404 = false,
+  contentType = 'page',
+  isHome,
+  author,
+  collectionItems,
+  pagination,
+  breadcrumbs,
+} = Astro.props;
 
-const siteUrl = site.url ?? 'No site url';
-const siteName = site.name ?? 'No site name';
-const siteDescription = site.description ?? 'No site description';
+const siteUrl = site.url ?? '';
+const siteName = site.name ?? '';
+const siteDescription = site.description ?? '';
+const iconLinks = getIconLinks(site.icons);
 
-const pageUrl = Astro.url.toString();
-const pageTitle = title ?? 'No title';
+const pageUrl = URL.canParse(siteUrl) ? new URL(Astro.url.pathname, siteUrl).href : Astro.url.href;
+const pageTitle = title ?? '';
+const home = isHome ?? Astro.url.pathname === '/';
+
+const pageImage = meta.image?.trim() || undefined;
 
 const pageMetaData = {
-  title: meta.title ?? 'No meta title',
-  description: meta.description ?? 'No meta description',
-  image: meta.image ?? 'No meta image',
-  date: meta.date ?? '00:00:00 00/00/0000',
-  lastmod: meta.lastmod ?? meta.date ?? '00:00:00 00/00/0000',
+  title: meta.title ?? '',
+  description: meta.description ?? '',
+  image: pageImage,
+  date: toIsoDate(meta.date),
+  lastmod: toIsoDate(meta.lastmod) ?? toIsoDate(meta.date),
 };
 
-const robots = is404 ? 'noindex, nofollow' : 'index, follow';
+const robots = is404 ? 'noindex, follow' : 'index, follow';
+const ogType: OgType = contentType === 'article' ? 'article' : 'website';
+const twitterCard: TwitterCard = meta.twitterCard ?? 'summary_large_image';
 
 const schema = getSchema({
   siteUrl: siteUrl,
   siteName: siteName,
   siteDescription: siteDescription,
+  siteLogo: site.logo,
+  siteAlternateName: site.alternateName,
+  siteSameAs: site.sameAs,
+  isHome: home,
   type: contentType,
   url: pageUrl,
   title: pageMetaData.title,
   description: pageMetaData.description,
-  date: pageMetaData.date,
-  lastmod: pageMetaData.lastmod,
+  image: pageImage,
+  date: meta.date,
+  lastmod: meta.lastmod,
+  author,
+  collectionItems,
+  pagination,
+  breadcrumbs,
 });
 ---
 
@@ -46,22 +74,31 @@ const schema = getSchema({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="canonical" href={pageUrl} />
+
+    {iconLinks.map((icon) => (
+      <link rel={icon.rel} href={icon.href} sizes={icon.sizes} type={icon.type} />
+    ))}
 
     {!is404 && (
       <>
+        <link rel="canonical" href={pageUrl} />
         <meta property="og:title" content={pageMetaData.title} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={pageMetaData.image} />
+        <meta property="og:type" content={ogType} />
+        {pageMetaData.image && <meta property="og:image" content={pageMetaData.image} />}
         <meta property="og:url" content={pageUrl} />
         <meta property="og:description" content={pageMetaData.description} />
         <meta property="og:site_name" content={siteName} />
         <meta property="og:locale" content="es_ES" />
-        <meta property="article:published_time" content={pageMetaData.date} />
-        <meta property="article:modified_time" content={pageMetaData.lastmod} />
-        <meta name="twitter:image" content={pageMetaData.image} />
+        {ogType === 'article' && pageMetaData.date && pageMetaData.lastmod && (
+          <>
+            <meta property="article:published_time" content={pageMetaData.date} />
+            <meta property="article:modified_time" content={pageMetaData.lastmod} />
+          </>
+        )}
+        <meta name="twitter:card" content={twitterCard} />
         <meta name="twitter:title" content={pageMetaData.title} />
         <meta name="twitter:description" content={pageMetaData.description} />
+        {pageMetaData.image && <meta name="twitter:image" content={pageMetaData.image} />}
         <script type="application/ld+json" set:html={JSON.stringify(schema)} />
       </>
     )}

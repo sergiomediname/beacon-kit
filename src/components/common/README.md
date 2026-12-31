@@ -6,7 +6,7 @@ Lista semántica para grids de cards u otros ítems repetidos. `Grid` es el cont
 
 ## Variantes
 
-Ninguna en props: el layout visual lo define CSS (`tk:grid`, `tk:grid__item`).
+Ninguna en props: el layout lo define CSS (`tk:grid`, `tk:grid__item`). El kit fija un grid `auto-fill` con mínimo `200px` y `gap: 1rem`; el consumidor puede sobrescribirlo.
 
 ## Props
 
@@ -38,8 +38,9 @@ import ProductCard from '@sergiomediname/beacon-kit/products/product-card';
 ## Reglas de diseño
 
 - Prefijo BEM: `tk:grid`, `tk:grid__item`.
-- `tk:no-typo` en el `<ul>` evita estilos tipográficos de lista no deseados.
-- Columnas/gaps se controlan en SCSS del toolkit o del proyecto.
+- `tk:grid` en `main.css` (fuente: `src/assets/scss/components/_grid.scss`): `display: grid`, `grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))`, `gap: 1rem`, `list-style: none`, márgenes y padding a 0. `tk:grid__item` resetea margen y padding.
+- `tk:no-typo` en el `<ul>` evita que el reset tipográfico del kit aplique márgenes de `h1`–`h6` y `p` a los descendientes. El `list-style` de la lista lo quita `_grid.scss`.
+- El consumidor puede cambiar columnas y gap en su CSS.
 
 ## SEO
 
@@ -48,6 +49,7 @@ import ProductCard from '@sergiomediname/beacon-kit/products/product-card';
 
 ## Restricciones
 
+- Importar como `@sergiomediname/beacon-kit/common/grid` y `@sergiomediname/beacon-kit/common/grid-item`.
 - No anidar `Grid` dentro de `GridItem` sin necesidad.
 - No sustituir por `div`s sueltos si el contenido es una colección homogénea.
 - Siempre emparejar `Grid` + `GridItem` (no meter cards sueltas como hijos directos si esperas estilos de ítem).

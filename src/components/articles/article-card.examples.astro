@@ -32,7 +32,10 @@ import ArticleCard from './article-card.astro';
   <p slot="meta">Autor: Juan Pérez</p>
 </ArticleCard>
 
-{/* Imagen vía slot */}
+{/*
+  Imagen vía slot: Cloudinary (CldImage), Unpic, Astro <Image />, <picture> u otro CDN.
+  Conserva la clase tk:article-card__image (gancho para el CSS del consumidor). La prop image sigue siendo obligatoria.
+*/}
 <ArticleCard
   title="Cómo medir una estancia"
   description="Pasos básicos antes de comprar mobiliario."

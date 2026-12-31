@@ -94,6 +94,27 @@ h5 {
   text-decoration: none;
 }
 
+.tk\:faq__list {
+  margin: 0;
+  padding: 0;
+}
+
+.tk\:faq__item {
+  margin: 0;
+}
+
+.tk\:faq__question {
+  margin: 0;
+}
+
+.tk\:faq__answer {
+  margin: 0;
+}
+
+.tk\:faq__question--summary {
+  cursor: pointer;
+}
+
 .tk\:grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -120,37 +141,105 @@ h5 {
 }
 
 .tk\:menu__item {
+  position: relative;
   margin: 0;
   padding: 0;
 }
 
 .tk\:menu__link {
   display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
+}
+
+.tk\:menu__burger,
+.tk\:menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tk\:menu__burger,
+.tk\:menu__overlay {
+  display: none;
 }
 
 @media (max-width: 767px) {
-  .tk\:menu__link:not(.tk\:menu__link--active) + .tk\:menu__children {
+  .tk\:menu__burger {
+    display: inline-flex;
+  }
+  .tk\:nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-height: 100dvh;
+    min-width: 20rem;
+    z-index: 6;
+    visibility: hidden;
+  }
+  .tk\:nav--open {
+    visibility: visible;
+  }
+  .tk\:menu__link {
+    width: 100%;
+  }
+  .tk\:menu__link:has(+ .tk\:menu__trigger) > .tk\:menu__icon {
     display: none;
+  }
+  .tk\:menu__link:has(+ .tk\:menu__trigger) {
+    padding-inline-end: 1.5rem;
+  }
+  .tk\:menu__trigger {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .tk\:menu__item > .tk\:menu__children {
+    display: none;
+  }
+  .tk\:menu__item--open > .tk\:menu__children {
+    display: block;
+  }
+  .tk\:menu__overlay {
+    position: fixed;
+    inset: 0;
+    width: 100dvw;
+    height: 100dvh;
+    z-index: 5;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+  }
+  .tk\:nav--open ~ .tk\:menu__overlay {
+    display: block;
   }
 }
 @media (min-width: 768px) {
   .tk\:menu {
     flex-direction: row;
   }
-  .tk\:menu__item {
-    position: relative;
+  .tk\:menu__trigger {
+    display: none;
   }
   .tk\:menu__children {
     position: absolute;
     top: 100%;
     left: 0;
     z-index: 10;
-    min-width: 12rem;
   }
   .tk\:menu__item:not(:hover):not(:focus-within) .tk\:menu__children {
-    opacity: 0;
-    visibility: hidden;
     display: none;
   }
 }

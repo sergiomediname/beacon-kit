@@ -14,15 +14,18 @@ export interface MenuLeaf {
   link: MenuLink;
 }
 
-/** Ítem del menú (opcionalmente con un nivel de hijos). */
-export interface MenuItem {
+/** Ítem con submenú: el padre puede tener URL o solo abrir los hijos. */
+export interface MenuBranch {
   /** Texto visible del ítem. */
   label: string;
-  /** Destino del ítem. */
-  link: MenuLink;
-  /** Subítems de un solo nivel (opcional). */
-  children?: MenuLeaf[];
+  /** Destino del padre. Si falta, el padre se pinta como botón. */
+  link?: MenuLink;
+  /** Subítems de un solo nivel. */
+  children: MenuLeaf[];
 }
+
+/** Ítem del menú. Sin `children` exige `link`. Con `children`, `link` es opcional. */
+export type MenuItem = MenuLeaf | MenuBranch;
 
 /** Props del menú de navegación. */
 export interface MenuProps {

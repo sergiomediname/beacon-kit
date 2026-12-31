@@ -1,14 +1,29 @@
 ---
+import Breadcrumb from '../components/navigation/breadcrumb.astro';
 import DefaultLayout from './default-layout.astro';
 
 const site = {
   name: 'Mi Sitio',
   description: 'Descripción del sitio',
   url: 'https://example.com',
+  logo: 'https://example.com/logo.png',
+  alternateName: 'MS',
+  sameAs: ['https://example.com/perfil'],
+  icons: [
+    { size: 'any', href: '/favicon.svg' },
+    { size: '32x32', href: '/favicon-32x32.png' },
+    { size: '16x16', href: '/favicon-16x16.png' },
+    { size: '180x180', href: '/apple-touch-icon.png', rel: 'apple-touch-icon' },
+  ],
 };
+
+const productBreadcrumbs = [
+  { label: 'Inicio', link: { href: 'https://example.com/', title: 'Ir al inicio' } },
+  { label: 'Teclado' },
+];
 ---
 
-{/* Uso típico de página */}
+{/* Home: JSON-LD Organization + WebSite + WebPage (about → Organization). og:type website; twitter:card summary_large_image. isHome evita depender del pathname de este archivo de ejemplos. */}
 <DefaultLayout
   site={site}
   title="Inicio | Mi Sitio"
@@ -20,32 +35,94 @@ const site = {
     lastmod: '2026-03-01T12:00:00+01:00',
   }}
   contentType="page"
+  isHome
 >
-  <nav slot="header">{/* Menu u otra cabecera */}</nav>
+  <Fragment slot="header">
+    {/* Coloca aquí <Menu /> u otra cabecera. Menu ya incluye su <nav>. */}
+  </Fragment>
   <h1>Contenido</h1>
   <footer slot="footer">{/* Footer */}</footer>
 </DefaultLayout>
 
-{/* Artículo: schema Article */}
+{/* Producto: og:type website; schema WebPage con isPartOf/publisher por @id; sin metas article:*. breadcrumbs alimentan BreadcrumbList en el JSON-LD del head. La última miga no lleva link: el HTML la pinta como texto y el schema usa la URL de la página. El markup visible va en el contenido. isHome false porque este archivo puede verse en /. */}
 <DefaultLayout
   site={site}
-  title="Guía | Mi Sitio"
+  title="Teclado | Mi Sitio"
+  meta={{
+    title: 'Teclado mecánico | Mi Sitio',
+    description: 'Meta description del producto',
+    image: 'https://example.com/og-teclado.jpg',
+    date: '2026-06-01T10:00:00+01:00',
+    lastmod: '2026-06-15T12:00:00+01:00',
+  }}
+  contentType="product"
+  isHome={false}
+  breadcrumbs={productBreadcrumbs}
+>
+  <Breadcrumb items={productBreadcrumbs} />
+  <h1>Teclado</h1>
+</DefaultLayout>
+
+{/* Artículo: <title> = title; og:title, twitter:title y Article.headline = meta.title. Fechas Date o string → ISO 8601. og:type article; article:published_time y article:modified_time. isHome false porque este archivo puede verse en /. */}
+<DefaultLayout
+  site={site}
+  title="Guía de teclados"
   meta={{
     title: 'Guía | Mi Sitio',
     description: 'Meta description del artículo',
     image: 'https://example.com/og-guia.jpg',
-    date: '2026-12-21T10:00:00+01:00',
-    lastmod: '2026-12-22T12:00:00+01:00',
+    date: new Date('2026-12-21T10:00:00+01:00'),
+    lastmod: new Date('2026-12-22T12:00:00+01:00'),
   }}
   contentType="article"
+  isHome={false}
+  author={{ name: 'Equipo editorial', url: 'https://example.com/equipo', type: 'Organization' }}
 >
   <Fragment slot="head">
     <meta name="author" content="Equipo editorial" />
   </Fragment>
-  <h1>Guía</h1>
+  <h1>Guía de teclados</h1>
 </DefaultLayout>
 
-{/* 404: noindex y sin OG / JSON-LD */}
+{/* Colección paginada por ruta (/blog/2): og:type website; schema CollectionPage + ItemList (posiciones 11–12, numberOfItems 24). isHome false porque este archivo puede verse en /. */}
+<DefaultLayout
+  site={site}
+  title="Blog"
+  meta={{
+    title: 'Blog | Mi Sitio',
+    description: 'Listado de artículos',
+    image: 'https://example.com/og-blog.jpg',
+    date: '2026-01-15T10:00:00+01:00',
+    lastmod: '2026-12-22T12:00:00+01:00',
+  }}
+  contentType="collection"
+  isHome={false}
+  collectionItems={[
+    { url: 'https://example.com/blog/post-k', name: 'Post K' },
+    { url: 'https://example.com/blog/post-l', name: 'Post L' },
+  ]}
+  pagination={{ currentPage: 2, pageSize: 10, totalItems: 24 }}
+>
+  <h1>Blog</h1>
+</DefaultLayout>
+
+{/* Sin imagen: no se emiten og:image ni twitter:image. El schema WebPage tampoco incluye image. */}
+<DefaultLayout
+  site={site}
+  title="Aviso legal"
+  meta={{
+    title: 'Aviso legal | Mi Sitio',
+    description: 'Texto legal del sitio',
+    date: '2026-01-15T10:00:00+01:00',
+    lastmod: '2026-01-15T10:00:00+01:00',
+  }}
+  contentType="page"
+  isHome={false}
+>
+  <h1>Aviso legal</h1>
+</DefaultLayout>
+
+{/* 404: noindex, follow; sin canonical, OG, Twitter ni JSON-LD (tampoco article:*) */}
 <DefaultLayout
   site={site}
   title="Página no encontrada"

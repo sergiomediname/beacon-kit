@@ -6,12 +6,12 @@ Card de artículo/editorial con imagen, pill opcional, título enlazado, descrip
 
 ## Variantes
 
-| Variante      | Cómo                |
-| ------------- | ------------------- |
-| Sin CTA       | Omite `buttonLabel` |
-| Con pill      | Prop `pill`         |
-| Imagen custom | Slot `image`        |
-| Con metadatos | Slot `meta`         |
+| Variante                       | Cómo                |
+| ------------------------------ | ------------------- |
+| Sin CTA                        | Omite `buttonLabel` |
+| Con pill                       | Prop `pill`         |
+| Imagen custom (CDN / paquetes) | Slot `image`        |
+| Con metadatos                  | Slot `meta`         |
 
 ## Props
 
@@ -28,10 +28,30 @@ Tipo: `ArticleCardProps` (`@sergiomediname/beacon-kit/types`).
 
 ### Slots
 
-| Slot    | Uso                                                                   |
-| ------- | --------------------------------------------------------------------- |
-| `image` | Sustituye el `<img>` por defecto                                      |
-| `meta`  | Contenido libre del footer (fecha, autor, categoría…). Lo maquetas tú |
+| Slot    | Uso                                                                                                      |
+| ------- | -------------------------------------------------------------------------------------------------------- |
+| `image` | Sustituye el `<img>` por defecto. Úsalo con Cloudinary, Unpic, Astro `<Image />`, `<picture>` u otro CDN |
+| `meta`  | Contenido libre del footer (fecha, autor, categoría…). Lo maquetas tú                                    |
+
+El slot `image` existe para no acoplar la card a un proveedor. Si el proyecto usa Cloudinary (`CldImage`), Unpic, `astro:assets` u otro componente de imagen, pásalo con `slot="image"` y conserva la clase `tk:article-card__image` para que el CSS del consumidor pueda apuntar a la imagen. El kit no incluye SCSS de ArticleCard. La prop `image` sigue siendo obligatoria (puedes pasar datos dummy): el slot sustituye el markup y el tipo de la card se mantiene.
+
+```astro
+<ArticleCard
+  title="Guía"
+  description="Resumen"
+  image={{ src: '/img.jpg', alt: 'Portada' }}
+  link="/blog/guia"
+>
+  <CldImage
+    slot="image"
+    class="tk:article-card__image"
+    src="portada-guia"
+    alt="Portada"
+    width={800}
+    height={450}
+  />
+</ArticleCard>
+```
 
 El footer aparece si hay slot `meta`, `buttonLabel`, o ambos. No hace falta un prop extra: la card detecta el slot con `Astro.slots.has('meta')`.
 
@@ -57,13 +77,14 @@ import ArticleCard from '@sergiomediname/beacon-kit/articles/article-card';
 
 ## Ejemplo
 
-Ver `article-card.examples.astro`.
+Ver `article-card.examples.astro` (referencia de API en el código fuente).
 
 ## Reglas de diseño
 
 - Prefijo BEM: `tk:article-card`.
 - Título e imagen apuntan al mismo `link`.
 - El contenido de `meta` lo define el consumidor; la card solo reserva el hueco del footer.
+- El kit no incluye CSS de ArticleCard. El aspecto de la card lo define el CSS del consumidor. Si hay `pill`, `_pill.scss` la coloca sobre el padre de la pastilla.
 
 ## SEO / a11y
 
@@ -75,6 +96,7 @@ Ver `article-card.examples.astro`.
 
 ## Restricciones
 
+- Importar como `@sergiomediname/beacon-kit/articles/article-card`.
 - No confundir con ProductCard: aquí `link` es `string`.
 - No duplicar en el consumidor; componer listados con `Grid` + `GridItem`.
 - El toolkit no pinta metadatos: iconos, fechas y autor van en el slot `meta`.

@@ -1,60 +1,99 @@
 ---
 import type { MenuProps } from '../../types';
+import ChevronDown from '../icons/chevron-down.astro';
+import MenuIcon from '../icons/menu.astro';
 
 export type Props = MenuProps;
 
 const { items } = Astro.props;
 ---
 
-<nav class="tk:nav" data-tk-menu>
-  <ul class="tk:menu">
-    {items.map((item, index) => {
-      const { label, link, children = [] } = item;
-      const hasChildren = children.length > 0;
-      const submenuId = hasChildren ? `tk-menu-submenu-${index}` : undefined;
+<div data-tk-menu>
+  <button
+    type="button"
+    class="tk:menu__burger"
+    data-tk-menu-drawer
+    aria-expanded="false"
+    aria-controls="tk-menu-panel"
+    aria-label="Abrir menú"
+  >
+    <MenuIcon class="tk:menu__icon" />
+  </button>
 
-      return (
-        <li class="tk:menu__item">
-          <a
-            href={link.href}
-            title={link.title}
-            class="tk:menu__link"
-            data-tk-menu-trigger={hasChildren ? '' : undefined}
-            aria-haspopup={hasChildren ? 'true' : undefined}
-            aria-expanded={hasChildren ? 'false' : undefined}
-            aria-controls={submenuId}
-          >
-            {label}
-          </a>
+  <nav class="tk:nav" id="tk-menu-panel">
+    <ul class="tk:menu">
+      {items.map((item, index) => {
+        const { label } = item;
+        const link = 'link' in item ? item.link : undefined;
+        const children = 'children' in item ? item.children : [];
+        const hasChildren = children.length > 0;
+        const submenuId = hasChildren ? `tk-menu-submenu-${index}` : undefined;
 
-          {hasChildren && (
-            <ul class="tk:menu__children" id={submenuId}>
-              {children.map((child) => {
-                const { label: childLabel, link: childLink } = child;
+        return (
+          <li class="tk:menu__item">
+            {hasChildren && !link ? (
+              <button
+                type="button"
+                class="tk:menu__link"
+                data-tk-menu-trigger
+                aria-expanded="false"
+                aria-controls={submenuId}
+              >
+                {label}
+                <ChevronDown class="tk:menu__icon" />
+              </button>
+            ) : (
+              link && (
+                <a href={link.href} title={link.title} class="tk:menu__link">
+                  {label}
+                  {hasChildren && <ChevronDown class="tk:menu__icon" />}
+                </a>
+              )
+            )}
 
-                return (
-                  <li class="tk:menu__item">
-                    <a href={childLink.href} title={childLink.title} class="tk:menu__link">
-                      {childLabel}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </li>
-      );
-    })}
-  </ul>
-</nav>
+            {hasChildren && (
+              <>
+                {link && (
+                  <button
+                    type="button"
+                    class="tk:menu__trigger"
+                    data-tk-menu-trigger
+                    aria-expanded="false"
+                    aria-controls={submenuId}
+                    aria-label={`Submenú: ${label}`}
+                  >
+                    <ChevronDown class="tk:menu__icon" />
+                  </button>
+                )}
+                <ul class="tk:menu__children" id={submenuId}>
+                  {children.map((child) => {
+                    const { label: childLabel, link: childLink } = child;
+
+                    return (
+                      <li class="tk:menu__item">
+                        <a href={childLink.href} title={childLink.title} class="tk:menu__link">
+                          {childLabel}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+  <div class="tk:menu__overlay" data-tk-menu-overlay></div>
+</div>
 
 <script>
-  const DESKTOP_MQ = '(min-width: 768px)';
-  const ACTIVE_CLASS = 'tk:menu__link--active';
-  const desktopMql = window.matchMedia(DESKTOP_MQ);
+  const OPEN_ITEM_CLASS = 'tk:menu__item--open';
+  const OPEN_NAV_CLASS = 'tk:nav--open';
 
   const setExpanded = (trigger: HTMLElement, open: boolean) => {
-    trigger.classList.toggle(ACTIVE_CLASS, open);
+    trigger.closest('li')?.classList.toggle(OPEN_ITEM_CLASS, open);
     trigger.setAttribute('aria-expanded', String(open));
   };
 
@@ -62,46 +101,49 @@ const { items } = Astro.props;
     triggers.forEach((trigger) => setExpanded(trigger, false));
   };
 
-  const initMenus = () => {
-    document.querySelectorAll<HTMLElement>('[data-tk-menu]').forEach((nav) => {
-      if (nav.dataset.tkMenuReady === '1') return;
-      nav.dataset.tkMenuReady = '1';
+  const setDrawerOpen = (nav: HTMLElement, burger: HTMLElement, open: boolean) => {
+    nav.classList.toggle(OPEN_NAV_CLASS, open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
 
-      const triggers = nav.querySelectorAll<HTMLElement>('[data-tk-menu-trigger]');
+  const root = document.querySelector<HTMLElement>('[data-tk-menu]');
+
+  if (root && root.dataset.tkMenuReady !== '1') {
+    root.dataset.tkMenuReady = '1';
+
+    const nav = root.querySelector<HTMLElement>('.tk\\:nav');
+    const burger = root.querySelector<HTMLElement>('[data-tk-menu-drawer]');
+    const overlay = root.querySelector<HTMLElement>('[data-tk-menu-overlay]');
+    const triggers = root.querySelectorAll<HTMLElement>('[data-tk-menu-trigger]');
+
+    if (nav && burger) {
+      const closeDrawer = () => {
+        setDrawerOpen(nav, burger, false);
+        closeTriggers(triggers);
+      };
+
+      burger.addEventListener('click', () => {
+        const willOpen = !nav.classList.contains(OPEN_NAV_CLASS);
+        setDrawerOpen(nav, burger, willOpen);
+        if (!willOpen) closeTriggers(triggers);
+      });
+
+      overlay?.addEventListener('click', closeDrawer);
 
       triggers.forEach((trigger) => {
-        trigger.addEventListener('click', (event) => {
-          // Solo toggle en móvil; en desktop el hover/focus-within abre el submenu.
-          if (desktopMql.matches) return;
-
-          event.preventDefault();
-
-          const willOpen = !trigger.classList.contains(ACTIVE_CLASS);
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('li');
+          const willOpen = !item?.classList.contains(OPEN_ITEM_CLASS);
           closeTriggers(triggers);
           setExpanded(trigger, willOpen);
         });
       });
 
-      const onDesktopChange = (event: MediaQueryListEvent) => {
-        if (event.matches) closeTriggers(triggers);
-      };
-
-      desktopMql.addEventListener('change', onDesktopChange);
-
-      document.addEventListener('click', (event) => {
-        if (desktopMql.matches) return;
-        const target = event.target;
-        if (!(target instanceof Node) || nav.contains(target)) return;
-        closeTriggers(triggers);
-      });
-
       document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || desktopMql.matches) return;
-        closeTriggers(triggers);
+        if (event.key !== 'Escape') return;
+        closeDrawer();
       });
-    });
-  };
-
-  initMenus();
-  document.addEventListener('astro:page-load', initMenus);
+    }
+  }
 </script>

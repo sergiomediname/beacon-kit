@@ -1,3 +1,5 @@
+import type { LinkAttrs } from './ui';
+
 /** Imagen de un producto. */
 export interface ProductImage {
   /** URL de la imagen. */
@@ -14,6 +16,8 @@ export interface ProductLink {
   href: string;
   /** Title accesible del enlace. */
   title?: string;
+  /** Atributos de tracking; se aplican a todos los enlaces de la card. */
+  attrs?: LinkAttrs;
 }
 
 /** Props de la card de producto. */
@@ -24,7 +28,7 @@ export interface ProductCardProps {
   image?: ProductImage;
   /** Descripción corta del producto. */
   description: string;
-  /** Enlace de destino (Amazon, amzn.to u otro enlace). */
+  /** Enlace de destino (Amazon, amzn.to, link.amazon u otro enlace). */
   link: ProductLink;
   /** Texto de la pastilla sobre la imagen (ej. "Oferta"). */
   pill?: string;
