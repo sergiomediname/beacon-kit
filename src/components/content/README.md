@@ -2,13 +2,29 @@
 
 Bloques de contenido de página.
 
-Los FAQ se componen: el bloque (`Faq` o `FaqDetails`) envuelve los ítems. La respuesta va en el slot del ítem, no en un array de datos, para poder incluir enlaces internos u otro HTML.
+Hay **dos bloques de FAQ**. Cada uno solo funciona con su ítem. La respuesta va en el slot del ítem, no en un array de datos, para poder incluir enlaces internos u otro HTML.
+
+| Si quieres                            | Bloque       | Ítem             | Markup del par             |
+| ------------------------------------- | ------------ | ---------------- | -------------------------- |
+| Pregunta y respuesta siempre visibles | `Faq`        | `FaqItem`        | `dl` → `div` → `dt` + `dd` |
+| Acordeón nativo                       | `FaqDetails` | `FaqDetailsItem` | `details` / `summary`      |
+
+No mezcles pares: `FaqItem` dentro de `FaqDetails`, o `FaqDetailsItem` dentro de `Faq`, deja `dt`/`dd` fuera de `dl` o mete `details` dentro de `dl`. El HTML queda inválido.
+
+Imports:
+
+```astro
+import Faq from '@sergiomediname/beacon-kit/content/faq'; import FaqItem from
+'@sergiomediname/beacon-kit/content/faq-item'; import FaqDetails from
+'@sergiomediname/beacon-kit/content/faq-details'; import FaqDetailsItem from
+'@sergiomediname/beacon-kit/content/faq-details-item';
+```
 
 ## Faq
 
 ### Para qué sirve
 
-Lista de preguntas frecuentes con pregunta y respuesta siempre visibles.
+Lista de preguntas frecuentes con pregunta y respuesta siempre visibles. Úsalo **solo** con `FaqItem`.
 
 ### Variantes
 
@@ -28,6 +44,8 @@ Tipo: `FaqProps` (`@sergiomediname/beacon-kit/types`).
 | `ariaLabel` | `string` | no        | Default: `title`, o `Preguntas frecuentes` si no hay título |
 
 ### FaqItem
+
+Ítem de `Faq`. No lo uses dentro de `FaqDetails`.
 
 Tipo: `FaqItemProps` (`@sergiomediname/beacon-kit/types`).
 
@@ -95,7 +113,7 @@ import FaqItem from '@sergiomediname/beacon-kit/content/faq-item';
 ### SEO / a11y
 
 - `<section>` con `aria-label`.
-- Preguntas y respuestas en `<dl>` / `<dt>` / `<dd>`.
+- Preguntas y respuestas en `<dl>` / `<dt>` / `<dd>`. El `div.tk:faq__item` que envuelve cada par es hijo válido de `dl`: agrupa el `dt`/`dd` y lleva el microdata `Question`.
 - Microdata en el HTML (`itemscope`, `itemtype`, `itemprop`). El kit no emite JSON-LD de FAQ.
 - Cada `Faq` es un `FAQPage`. Cada `FaqItem` es `Question` (`itemprop="mainEntity"`) con `acceptedAnswer` → `Answer` y `itemprop="text"` en el slot.
 - Google no muestra rich results de FAQ desde mayo de 2026. El markup sigue siendo `schema.org` válido; otros buscadores pueden leerlo.
@@ -113,7 +131,7 @@ import FaqItem from '@sergiomediname/beacon-kit/content/faq-item';
 
 ### Para qué sirve
 
-Misma lista de preguntas frecuentes en acordeón nativo (`<details>` / `<summary>`). Sin JavaScript. La respuesta va en el slot.
+Misma lista de preguntas frecuentes en acordeón nativo (`<details>` / `<summary>`). Sin JavaScript. La respuesta va en el slot. Úsalo **solo** con `FaqDetailsItem`.
 
 ### Variantes
 
@@ -128,6 +146,8 @@ Misma lista de preguntas frecuentes en acordeón nativo (`<details>` / `<summary
 Tipo: `FaqProps` (`@sergiomediname/beacon-kit/types`). Mismas props que `Faq`.
 
 ### FaqDetailsItem
+
+Ítem de `FaqDetails`. No lo uses dentro de `Faq`.
 
 Tipo: `FaqItemProps` (`@sergiomediname/beacon-kit/types`). Misma prop `question` que `FaqItem`.
 

@@ -1,4 +1,7 @@
-/** Props del bloque de preguntas frecuentes (`Faq` y `FaqDetails`). */
+/**
+ * Props del bloque de preguntas frecuentes.
+ * `Faq` se usa con `FaqItem`. `FaqDetails` se usa con `FaqDetailsItem`.
+ */
 export interface FaqProps {
   /** Título visible de la sección (`h2`). Si falta, no se pinta el heading. */
   title?: string;
@@ -10,7 +13,8 @@ export interface FaqProps {
 }
 
 /**
- * Props de un ítem de FAQ (`FaqItem` y `FaqDetailsItem`).
+ * Props de un ítem de FAQ.
+ * `FaqItem` va dentro de `Faq`. `FaqDetailsItem` va dentro de `FaqDetails`.
  * La respuesta va en el slot default: puede llevar enlaces internos u otro HTML.
  */
 export interface FaqItemProps {

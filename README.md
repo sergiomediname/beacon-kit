@@ -71,24 +71,25 @@ Después, el proyecto añade su propio CSS. Antes de crear un componente nuevo, 
 
 ## Inventario
 
-| Área       | Componente                               | Import                                                                                              |
-| ---------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Layout     | DefaultLayout                            | `@sergiomediname/beacon-kit/layouts/default-layout`                                                 |
-| Products   | ProductCard                              | `@sergiomediname/beacon-kit/products/product-card`                                                  |
-| Articles   | ArticleCard                              | `@sergiomediname/beacon-kit/articles/article-card`                                                  |
-| Navigation | Menu, Breadcrumb                         | `@sergiomediname/beacon-kit/navigation/menu`, `.../breadcrumb`                                      |
-| UI         | Cta, Pill                                | `@sergiomediname/beacon-kit/ui/cta`, `.../pill`                                                     |
-| Common     | Grid, GridItem                           | `@sergiomediname/beacon-kit/common/grid`, `.../grid-item`                                           |
-| Content    | Faq, FaqItem, FaqDetails, FaqDetailsItem | `@sergiomediname/beacon-kit/content/faq`, `.../faq-item`, `.../faq-details`, `.../faq-details-item` |
-| Utils      | schema, isoDate, icons, isAmazon         | `@sergiomediname/beacon-kit/utils/schema`, `.../isoDate`, `.../icons`, `.../isAmazon`               |
-| Types      | —                                        | `@sergiomediname/beacon-kit/types`                                                                  |
-| Styles     | main.css                                 | `@sergiomediname/beacon-kit/styles/main.css`                                                        |
+| Área       | Componente                       | Import                                                                                |
+| ---------- | -------------------------------- | ------------------------------------------------------------------------------------- |
+| Layout     | DefaultLayout                    | `@sergiomediname/beacon-kit/layouts/default-layout`                                   |
+| Products   | ProductCard                      | `@sergiomediname/beacon-kit/products/product-card`                                    |
+| Articles   | ArticleCard                      | `@sergiomediname/beacon-kit/articles/article-card`                                    |
+| Navigation | Menu, Breadcrumb                 | `@sergiomediname/beacon-kit/navigation/menu`, `.../breadcrumb`                        |
+| UI         | Cta, Pill                        | `@sergiomediname/beacon-kit/ui/cta`, `.../pill`                                       |
+| Common     | Grid, GridItem                   | `@sergiomediname/beacon-kit/common/grid`, `.../grid-item`                             |
+| Content    | Faq + FaqItem                    | `@sergiomediname/beacon-kit/content/faq`, `.../faq-item`                              |
+| Content    | FaqDetails + FaqDetailsItem      | `@sergiomediname/beacon-kit/content/faq-details`, `.../faq-details-item`              |
+| Utils      | schema, isoDate, icons, isAmazon | `@sergiomediname/beacon-kit/utils/schema`, `.../isoDate`, `.../icons`, `.../isAmazon` |
+| Types      | —                                | `@sergiomediname/beacon-kit/types`                                                    |
+| Styles     | main.css                         | `@sergiomediname/beacon-kit/styles/main.css`                                          |
 
 El layout y cada carpeta de componente tienen un `README.md` con: propósito, props, variantes, ejemplo, diseño, SEO y restricciones. Las utilidades (`schema`, `isoDate`, `icons`, `isAmazon`) se documentan en esos README o en el propio módulo. Los `*.examples.astro` son referencia de API en el código fuente; el consumidor importa el módulo del inventario.
 
 ## Tipos
 
-Los contratos públicos viven en `src/types/` y se importan desde `@sergiomediname/beacon-kit/types`. Los componentes Astro hacen `export type Props = …`. `ContentType`, `OgType` y `TwitterCard` describen el tipo de página, el `og:type` y el `twitter:card` que emite el layout. `MetaDate` es `string` o `Date` para `meta.date` y `meta.lastmod`. `SchemaAuthor` describe el autor de un artículo en JSON-LD. `SchemaCollectionItem` y `SchemaPagination` describen un listado paginado por ruta. `BreadcrumbItem` describe cada miga: el markup lo pinta `Breadcrumb` y el `BreadcrumbList` lo emite el layout cuando recibe `breadcrumbs`. `FaqProps` y `FaqItemProps` tipan los bloques de FAQ: el bloque (`title`, `ariaLabel`) y el ítem (`question`); la respuesta va en el slot. `MenuItem` es una hoja `{ label, link }` o una rama `{ label, link?, children }`: si el padre tiene `children` y no tiene `link`, se pinta como botón. En móvil el drawer se abre con la hamburguesa; el submenú de un padre con URL se abre con el botón chevron.
+Los contratos públicos viven en `src/types/` y se importan desde `@sergiomediname/beacon-kit/types`. Los componentes Astro hacen `export type Props = …`. `ContentType`, `OgType` y `TwitterCard` describen el tipo de página, el `og:type` y el `twitter:card` que emite el layout. `MetaDate` es `string` o `Date` para `meta.date` y `meta.lastmod`. `SchemaAuthor` describe el autor de un artículo en JSON-LD. `SchemaCollectionItem` y `SchemaPagination` describen un listado paginado por ruta. `BreadcrumbItem` describe cada miga: el markup lo pinta `Breadcrumb` y el `BreadcrumbList` lo emite el layout cuando recibe `breadcrumbs`. `FaqProps` y `FaqItemProps` tipan los bloques de FAQ: el bloque (`title`, `ariaLabel`) y el ítem (`question`); la respuesta va en el slot. Hay dos pares: `Faq` + `FaqItem` (lista abierta) y `FaqDetails` + `FaqDetailsItem` (acordeón). No se cruzan. `MenuItem` es una hoja `{ label, link }` o una rama `{ label, link?, children }`: si el padre tiene `children` y no tiene `link`, se pinta como botón. En móvil el drawer se abre con la hamburguesa; el submenú de un padre con URL se abre con el botón chevron.
 
 ## Estilos
 
