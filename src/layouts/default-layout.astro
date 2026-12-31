@@ -20,20 +20,20 @@ const {
   breadcrumbs,
 } = Astro.props;
 
-const siteUrl = site.url ?? 'No site url';
-const siteName = site.name ?? 'No site name';
-const siteDescription = site.description ?? 'No site description';
+const siteUrl = site.url ?? '';
+const siteName = site.name ?? '';
+const siteDescription = site.description ?? '';
 const iconLinks = getIconLinks(site.icons);
 
 const pageUrl = URL.canParse(siteUrl) ? new URL(Astro.url.pathname, siteUrl).href : Astro.url.href;
-const pageTitle = title ?? 'No title';
+const pageTitle = title ?? '';
 const home = isHome ?? Astro.url.pathname === '/';
 
 const pageImage = meta.image?.trim() || undefined;
 
 const pageMetaData = {
-  title: meta.title ?? 'No meta title',
-  description: meta.description ?? 'No meta description',
+  title: meta.title ?? '',
+  description: meta.description ?? '',
   image: pageImage,
   date: toIsoDate(meta.date),
   lastmod: toIsoDate(meta.lastmod) ?? toIsoDate(meta.date),
